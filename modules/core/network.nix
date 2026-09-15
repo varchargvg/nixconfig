@@ -7,6 +7,7 @@ in
   networking = {
     hostName = "${hostname}";
     networkmanager.enable = true;
+    nameservers = [ "8.8.8.8" "1.1.1.1" ];
 
     firewall = {
       enable = true;
@@ -14,6 +15,7 @@ in
       allowedUDPPorts = [ ];
     };
   };
+  
 
   boot = {
     kernelModules = [ "tcp_bbr" ];

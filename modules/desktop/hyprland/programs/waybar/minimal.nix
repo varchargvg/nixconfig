@@ -21,9 +21,9 @@ in
             gtk-layer-shell = true;
             ipc = true;
             fixed-center = true;
-            margin-top = 10;
-            margin-left = 10;
-            margin-right = 10;
+            margin-top = 0;
+            margin-left = 0;
+            margin-right = 0;
             margin-bottom = 0;
 
             modules-left = [
@@ -36,7 +36,7 @@ in
               "clock"
             ];
             modules-right = [
-              "custom/gpuinfo"
+              #"custom/gpuinfo"
               "cpu"
               "memory"
               "backlight"

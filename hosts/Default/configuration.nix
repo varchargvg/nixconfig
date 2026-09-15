@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 let
   vars = import ./variables.nix;
 in
@@ -44,8 +44,8 @@ in
     ../../modules/programs/cli/lazygit
     ../../modules/programs/cli/btop
     # ../../modules/programs/cli/cava
-    # ../../modules/programs/cli/fastfetch
-    # ../../modules/programs/media/discord
+     ../../modules/programs/cli/fastfetch
+     ../../modules/programs/media/discord
     # ../../modules/programs/media/spicetify
     # ../../modules/programs/media/youtube-music
     # ../../modules/programs/media/thunderbird
@@ -55,4 +55,19 @@ in
     # ../../modules/programs/misc/lact # GPU fan, clock and power configuration
   ]
   ++ lib.optional (vars.games == true) ../../modules/core/games.nix;
+  nixpkgs.config.allowUnfree = true;
+  # Enable VMware Virtualization Services
+  virtualisation.vmware.host.enable = true;
+  # Enable Podman as the container backend
+  virtualisation.podman = {
+    enable = true;
+    # Create an alias so commands looking for 'docker' use 'podman'
+    dockerCompat = true;
+  };
+
+  # Install Distrobox
+  environment.systemPackages = with pkgs; [
+    distrobox
+  ];
+  
 }

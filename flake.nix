@@ -24,7 +24,7 @@
     };
     doom-config = {
       url = "github:Sly-Harvey/doom";
-      flake = false;
+      flake = true;
     };
     nixvim = {
       url = "github:Sly-Harvey/nixvim";

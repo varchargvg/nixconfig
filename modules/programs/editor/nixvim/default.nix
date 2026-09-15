@@ -6,29 +6,43 @@
 }:
 let
   inherit (import ../../../../hosts/${host}/variables.nix) terminal;
+  system = pkgs.stdenv.hostPlatform.system;
+  sly-nixvim = inputs.nixvim.packages.${system}.default;
 in
 {
   home-manager.sharedModules = [
     (_: {
       home.packages = with pkgs; [
-        inputs.nixvim.packages.${stdenv.hostPlatform.system}.default
+        git ripgrep fd lazygit
+        
+        # 1. Install standard raw Neovim (provides 'bin/nvim')
+        neovim
+        
+        # 2. Wrapper for LazyVim (points Neovim to ~/.config/nvim-dev)
+        (pkgs.writeShellScriptBin "lazyvim" ''
+          NVIM_APPNAME=nvim-dev exec nvim "$@"
+        '')
+
+        # 3. Wrapper for Sly-Harvey's Nixvim (mapped ONLY to 'nixvim')
+        (pkgs.writeShellScriptBin "nixvim" ''
+          exec ${sly-nixvim}/bin/nvim "$@"
+        '')
       ];
+
+      # Link your LazyVim configuration to ~/.config/nvim-dev
+      xdg.configFile."nvim-dev" = {
+        source = ../../../../modules/nvim-dev;
+        recursive = true;
+      };
+
       xdg.desktopEntries = {
-        "nvim" = {
-          name = "Neovim wrapper";
+        "nixvim" = {
+          name = "Nixvim";
           genericName = "Text Editor";
-          comment = "Edit text files";
-          exec = "${pkgs.${terminal}}/bin/${terminal} --class \"nvim-wrapper\" -e nvim %F";
+          exec = "${pkgs.${terminal}}/bin/${terminal} --class \"nvim-wrapper\" -e nixvim %F";
           icon = "nvim";
-          mimeType = [
-            "text/plain"
-            "text/x-makefile"
-          ];
-          categories = [
-            "Development"
-            "TextEditor"
-          ];
-          terminal = false; # Important: set to false since we're calling kitty directly
+          categories = [ "Development" "TextEditor" ];
+          terminal = false;
         };
       };
     })
