@@ -162,6 +162,11 @@ hl.bind(mainMod .. " + SHIFT + CTRL + L", hl.dsp.window.move({ direction = "r" }
 hl.bind(mainMod .. " + SHIFT + CTRL + K", hl.dsp.window.move({ direction = "u" }))
 hl.bind(mainMod .. " + SHIFT + CTRL + J", hl.dsp.window.move({ direction = "d" }))
 
+
+
+-- Screen brightness controls
+hl.bind("CTRL + F11", hl.dsp.exec_cmd("brightnessctl set 5%-"))
+hl.bind("CTRL + F12", hl.dsp.exec_cmd("brightnessctl set +5%"))
 -- Special workspaces (scratchpad)
 hl.bind(mainMod .. " + CTRL + S", hl.dsp.window.move({ workspace = "special", follow = false }))
 hl.bind(mainMod .. " + ALT + S", hl.dsp.window.move({ workspace = "special", follow = false }))

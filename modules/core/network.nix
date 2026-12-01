@@ -11,19 +11,21 @@ in
 
     firewall = {
       enable = true;
-      allowedTCPPorts = [ ];
-      allowedUDPPorts = [ ];
+      allowedTCPPorts = [ 53 5335 ];
+      allowedUDPPorts = [ 53 5335 3478 5349 ];
+      allowedUDPPortRanges = [
+        { from = 50000; to = 65535; }
+      ];
     };
   };
   
-
   boot = {
     kernelModules = [ "tcp_bbr" ];
     kernel.sysctl = {
       # TCP hardening
       "kernel.sysrq" = 0;
-      "net.ipv4.conf.default.rp_filter" = 1;
-      "net.ipv4.conf.all.rp_filter" = 1;
+      "net.ipv4.conf.default.rp_filter" = 2;
+      "net.ipv4.conf.all.rp_filter" = 2;
       "net.ipv4.conf.default.send_redirects" = 0;
       "net.ipv4.conf.default.accept_redirects" = 0;
       "net.ipv4.conf.all.secure_redirects" = 0;

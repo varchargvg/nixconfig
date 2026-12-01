@@ -25,6 +25,7 @@ in
     ../../modules/core/services.nix
     ../../modules/core/system.nix
     ../../modules/core/users.nix
+    ../../modules/core/hotspot.nix
     # ../../modules/core/syncthing.nix
     # ../../modules/core/jellyfin.nix
     # ../../modules/core/dlna.nix
@@ -68,6 +69,47 @@ in
   # Install Distrobox
   environment.systemPackages = with pkgs; [
     distrobox
+    xorg.xhost
   ];
+
+
+
+# Force the kernel to explicitly load the netfilter compatibility module
+  boot.kernelModules = [ "ip_tables" "br_netfilter" ];
+
+ 
+
+
+  programs.localsend = {
+    enable = true;
+    openFirewall = true; # Automatically punches port 53317 (TCP/UDP) through the NixOS firewall
+  };
+
+  users.users.varun.extraGroups = ["adbusers"];
+
+
+
+
+
+  
+  networking.nftables.enable = true;
+
+
+
+    # Tailscale & Second Monitor (wayvnc) Firewall
+    # Bypass DNS/bootstrap hang for Tailscale
+  networking.extraHosts = ''
+    192.200.0.114 controlplane.tailscale.com
+    192.200.0.112 login.tailscale.com
+    199.165.136.100 log.tailscale.com
+  '';
+
+  # Enable Tailscale & allow wayvnc on tailscale0
+
+
+
+
+  services.throttled.enable = false; # Enable power-profiles-daemon (if you want standard power management): 
+  services.power-profiles-daemon.enable = false;
   
 }

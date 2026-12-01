@@ -22,7 +22,7 @@
   extensionSettings = {
     "*" = {
       blocked_install_message = "Addon is not added in the nix config";
-      installation_mode = "blocked";
+      installation_mode = "allowed";
     };
     "uBlock0@raymondhill.net" = {
       private_browsing = true;
@@ -54,12 +54,7 @@
       installation_mode = "force_installed";
       install_url = "https://addons.mozilla.org/firefox/downloads/latest/onetab/latest.xpi";
     };
-    "addon@darkreader.org" = {
-      private_browsing = true;
-      # default_area = "navbar";
-      installation_mode = "force_installed";
-      install_url = "https://addons.mozilla.org/firefox/downloads/latest/darkreader/latest.xpi";
-    };
+  
     "sponsorBlocker@ajay.app" = {
       private_browsing = true;
       default_area = "menupanel";
@@ -178,9 +173,9 @@
       };
     };
     "addon@darkreader.org" = {
-      enabled = true;
+      enabled = false;
       automation = {
-        enabled = true;
+        enabled = false ;
         behavior = "OnOff";
         mode = "system";
       };

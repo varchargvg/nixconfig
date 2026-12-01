@@ -7,9 +7,9 @@
   # Theme & Appearance
   bar = "waybar"; # waybar, noctalia, wayle
   waybarTheme = "minimal"; # stylish, minimal
-  sddmTheme = "purple_leaves"; # astronaut, black_hole, purple_leaves, jake_the_dog, hyprland_kath
-  defaultWallpaper = "evening-sky.webp"; # Change with SUPER + SHIFT + W (Hyprland)
-  hyprlockWallpaper = "kurzgesagt-galaxies.webp";
+  sddmTheme = "jake_the_dog"; # astronaut, black_hole, purple_leaves, jake_the_dog, hyprland_kath
+  defaultWallpaper = "cyberpunk.png"; # Change with SUPER + SHIFT + W (Hyprland)
+  hyprlockWallpaper = "c1.jpg";
 
   # Default Applications
   terminal = "kitty"; # kitty, alacritty, wezterm

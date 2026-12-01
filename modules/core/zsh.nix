@@ -124,7 +124,9 @@
             fnew = ''
               if [ -d "$2" ]; then
                 echo "Directory \"$2\" already exists!"
-                return 1
+              ~ ❯ busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 5000
+Failed to set property Temperature on interface rs.wl.gammarelay: The name is not activatable
+~ ❯  return 1
               fi
               nix flake new $2 --template ${self}/dev-shells#$1
               cd $2
@@ -164,7 +166,8 @@
             tpr = "${pkgs.trash-cli}/bin/trash-restore";
             grep = "grep --color=always";
             pokemon = "pokego --random 1-8 --no-title";
-
+            normal = "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 6500";
+            warm = "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 5000";
             # Nixos
             list-gens = "nixos-rebuild list-generations";
             find-store-path = ''function { nix-shell -p $1 --command "nix eval -f \"<nixpkgs>\" --raw $1" }'';
@@ -179,6 +182,8 @@
             projects = "cd /mnt/work/Projects/";
             proj = "cd /mnt/work/Projects/";
             dev = "cd /mnt/work/Projects/";
+
+
           };
         };
       }

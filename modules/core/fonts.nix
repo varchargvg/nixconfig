@@ -16,10 +16,9 @@
       antialias = true;
       defaultFonts = {
         monospace = [
-          "JetBrainsMono Nerd Font"
+          
           "Maple Mono NF"
-          "Noto Mono"
-          "DejaVu Sans Mono" # Default
+        
         ];
         sansSerif = [
           "Noto Sans"

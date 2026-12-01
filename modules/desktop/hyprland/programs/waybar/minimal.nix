@@ -3,7 +3,6 @@ let
   inherit (import ../../../../../hosts/${host}/variables.nix) clock24h;
   gpuinfo = pkgs.callPackage ../../scripts/gpuinfo.nix { };
   keyboardswitch = pkgs.callPackage ../../scripts/keyboardswitch.nix { };
-  waybarcava = pkgs.callPackage ../../scripts/waybarcava.nix { };
 in
 {
   home-manager.sharedModules = [
@@ -28,23 +27,24 @@ in
 
             modules-left = [
               "hyprland/workspaces"
-              "cava"
             ];
-            # modules-center = ["clock" "custom/notification"];
+            
             modules-center = [
               "idle_inhibitor"
               "clock"
             ];
+            
             modules-right = [
-              #"custom/gpuinfo"
               "cpu"
               "memory"
               "backlight"
+              "custom/colour-temperature"
               "pulseaudio"
               "network"
               "bluetooth"
               "tray"
               "battery"
+              "custom/power"
             ];
 
             "custom/notification" = {
@@ -69,49 +69,28 @@ in
             };
 
             "custom/colour-temperature" = {
-              format = "{} ";
+              format = "{icon} {}K";
+              format-icons = "󰌵"; 
               exec = "wl-gammarelay-rs watch {t}";
               on-scroll-up = "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n +100";
               on-scroll-down = "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n -100";
             };
-            "custom/cava_mviz" = {
-              exec = "${waybarcava}/bin/waybarcava";
-              format = "{}";
-            };
-            "cava" = {
-              hide_on_silence = false;
-              framerate = 60;
-              bars = 10;
-              format-icons = [
-                "▁"
-                "▂"
-                "▃"
-                "▄"
-                "▅"
-                "▆"
-                "▇"
-                "█"
-              ];
-              input_delay = 1;
-              # "noise_reduction" = 0.77;
-              sleep_timer = 5;
-              bar_delimiter = 0;
-              on-click = "${pkgs.playerctl}/bin/playerctl play-pause";
-            };
+
             "custom/gpuinfo" = {
               exec = "${gpuinfo}/bin/gpuinfo --tired";
               return-type = "json";
               format = "{text}";
               on-click = "${gpuinfo}/bin/gpuinfo --toggle";
-              interval = 5; # once every 5 seconds
+              interval = 5;
               tooltip = true;
               max-length = 80;
             };
+
             "custom/icon" = {
-              # format = " ";
               exec = "echo ' '";
               format = "{}";
             };
+
             "mpris" = {
               format = "{player_icon} {title} - {artist}";
               format-paused = "{status_icon} <i>{title} - {artist}</i>";
@@ -135,6 +114,7 @@ in
               ];
               max-length = 30;
             };
+
             "temperature" = {
               hwmon-path = "/sys/class/hwmon/hwmon1/temp1_input";
               critical-threshold = 83;
@@ -146,27 +126,18 @@ in
               ];
               interval = 10;
             };
+
             "hyprland/language" = {
-              format = "{short}"; # can use {short} and {variant}
+              format = "{short}";
               on-click = "${keyboardswitch}/bin/keyboardswitch";
             };
+
             "hyprland/workspaces" = {
               all-outputs = true;
               active-only = false;
               on-click = "activate";
               persistent-workspaces = {
-                "*" = [
-                  1
-                  2
-                  3
-                  4
-                  5
-                  6
-                  7
-                  8
-                  9
-                  10
-                ];
+                "*" = [ 1 2 3 4 5 6 7 8 9 10 ];
               };
             };
 
@@ -185,17 +156,14 @@ in
             "idle_inhibitor" = {
               format = "{icon}";
               format-icons = {
-                activated = "󰥔";
-                deactivated = "";
+                activated = "󰅶";
+                deactivated = "󰾪";
               };
             };
 
             "clock" = {
               format = if clock24h == true then "{:%a %d %b %R}" else "{:%a %d %b %I:%M %p}";
               format-alt = if clock24h == true then "{:%a %d %b %I:%M %p}" else "{:%a %d %b %R}";
-              # format = "{:%a %d %b %R}";
-              # format = "{:%R 󰃭 %d·%m·%y}"; # Inverted
-              # format-alt = "{:%I:%M %p}";
               tooltip-format = "<tt>{calendar}</tt>";
               calendar = {
                 mode = "month";
@@ -218,106 +186,78 @@ in
             };
 
             "cpu" = {
-              interval = 10;
-              format = "󰍛 {usage}%";
-              format-alt = "{icon0}{icon1}{icon2}{icon3}";
-              format-icons = [
-                "▁"
-                "▂"
-                "▃"
-                "▄"
-                "▅"
-                "▆"
-                "▇"
-                "█"
-              ];
+              interval = 5;
+              format = "󰘚 {usage}%";
             };
 
             "memory" = {
-              interval = 30;
-              format = "󰾆 {percentage}%";
-              format-alt = "󰾅 {used}GB";
-              max-length = 10;
-              tooltip = true;
-              tooltip-format = " {used:.1f}GB/{total:.1f}GB";
+              interval = 15;
+              format = "󰍛 {percentage}%";
+              tooltip-format = "󰍛 {used:.1f}GB / {total:.1f}GB";
             };
 
             "backlight" = {
               format = "{icon} {percent}%";
               format-icons = [
-                ""
-                ""
-                ""
-                ""
-                ""
-                ""
-                ""
-                ""
-                ""
+                "󰃞"
+                "󰃟"
+                "󰃠"
               ];
               on-scroll-up = "${pkgs.brightnessctl}/bin/brightnessctl set 2%+";
               on-scroll-down = "${pkgs.brightnessctl}/bin/brightnessctl set 2%-";
             };
 
             "network" = {
-              # on-click = "nm-connection-editor";
-              # "interface" = "wlp2*"; # (Optional) To force the use of this interface
-              format-wifi = "󰤨 Wi-Fi";
-              # format-wifi = " {bandwidthDownBits}  {bandwidthUpBits}";
-              # format-wifi = "󰤨 {essid}";
+              format-wifi = "󰤨 ";
               format-ethernet = "󱘖 Wired";
-              # format-ethernet = " {bandwidthDownBits}  {bandwidthUpBits}";
               format-linked = "󰤪 Secure";
-              # format-linked = "󱘖 {ifname} (No IP)";
               format-disconnected = "󰤮 Off";
-              # format-disconnected = "󰤮 Disconnected";
               format-alt = "󰤨 {signalStrength}%";
               tooltip-format = "󱘖 {ipaddr}  {bandwidthUpBytes}  {bandwidthDownBytes}";
             };
 
             "bluetooth" = {
-              format = "";
-              # format-disabled = ""; # an empty format will hide the module
-              format-connected = " {num_connections}";
-              tooltip-format = " {device_alias}";
-              tooltip-format-connected = "{device_enumerate}";
-              tooltip-format-enumerate-connected = " {device_alias}";
+              format = "󰂯";
+              format-connected = "󰂱 {num_connections}";
+              format-disabled = "󰂲";
+              tooltip-format = "󰂯 {device_alias}";
+              tooltip-format-connected = "󰂱 {device_enumerate}";
               on-click = "blueman-manager";
             };
 
             "pulseaudio" = {
-              format = "{icon} {volume}";
-              format-muted = " ";
+              format = "{icon} {volume}%";
+              format-muted = "󰖁 ";
               on-click = "${pkgs.pavucontrol}/bin/pavucontrol -t 3";
               tooltip-format = "{icon} {desc} // {volume}%";
               scroll-step = 4;
               format-icons = {
-                headphone = "";
-                hands-free = "";
-                headset = "";
-                phone = "";
-                portable = "";
-                car = "";
+                headphone = "󰋋";
+                hands-free = "󰋎";
+                headset = "󰋋";
+                phone = "󰏲";
+                portable = "󰏲";
+                car = "󰄋";
                 default = [
-                  ""
-                  ""
-                  ""
+                  "󰕿"
+                  "󰖀"
+                  "󰕾"
                 ];
               };
             };
 
             "pulseaudio#microphone" = {
               format = "{format_source}";
-              format-source = " {volume}%";
-              format-source-muted = "";
+              format-source = "󰍬 {volume}%";
+              format-source-muted = "󰍭";
               on-click = "${pkgs.pavucontrol}/bin/pavucontrol -t 4";
               tooltip-format = "{format_source} {source_desc} // {source_volume}%";
               scroll-step = 5;
             };
 
             "tray" = {
-              icon-size = 14; # 12
-              spacing = 6; # 5
+              icon-size = 14; 
+              spacing = 6; 
             };
 
             "battery" = {
@@ -327,9 +267,8 @@ in
                 critical = 20;
               };
               format = "{icon} {capacity}%";
-              # format-charging = " {capacity}%";
-              format-charging = " {capacity}%";
-              format-plugged = " {capacity}%";
+              format-charging = "󰂄 {capacity}%";
+              format-plugged = "󰂄 {capacity}%";
               format-alt = "{time} {icon}";
               format-icons = [
                 "󰂎"
@@ -347,17 +286,18 @@ in
             };
 
             "custom/power" = {
-              format = "{}";
+              format = "󰐥";
               on-click = "wlogout -b 4";
-              interval = 86400; # once every day
-              tooltip = true;
+              interval = 86400; 
+              tooltip = false;
             };
           };
         };
         style = ''
           * {
-            font-family: "monospace";
-            font-size: 15px;
+            font-family: "Material Symbols Rounded", "Maple Mono Nerd Font", monospace;
+            font-size: 14px;
+            font-weight: bold;
             margin: 0px;
             padding: 0px;
           }
@@ -396,8 +336,8 @@ in
           window#waybar {
             transition-property: background-color;
             transition-duration: 0.5s;
-            background: transparent;
-            border-radius: 11px;
+            background-color: @base;
+            border-radius: 0px;
           }
 
           window#waybar.hidden {
@@ -415,27 +355,19 @@ in
             margin-left: 6px;
           }
 
-          /* This section can be use if you want to separate waybar modules */
           .modules-left {
-            background: @theme_base_color;
-            border: 1px solid @blue;
             padding-right: 16px;
             padding-left: 3px;
-            border-radius: 11px;
           }
+          
           .modules-center {
-            background: @theme_base_color;
-            border: 1px solid @overlay0;
             padding-right: 6px;
             padding-left: 6px;
-            border-radius: 11px;
           }
+          
           .modules-right {
-            background: @theme_base_color;
-            border: 1px solid @blue;
             padding-right: 16px;
             padding-left: 16px;
-            border-radius: 11px;
           }
 
           #backlight,
@@ -473,16 +405,7 @@ in
           #custom-swaync,
           #custom-updater,
           #custom-weather,
-          #custom-weather.clearNight,
-          #custom-weather.cloudyFoggyDay,
-          #custom-weather.cloudyFoggyNight,
-          #custom-weather.default,
-          #custom-weather.rainyDay,
-          #custom-weather.rainyNight,
-          #custom-weather.severe,
-          #custom-weather.showyIcyDay,
-          #custom-weather.snowyIcyNight,
-          #custom-weather.sunnyDay {
+          #custom-colour-temperature {
             padding-top: 3px;
             padding-bottom: 3px;
             padding-right: 6px;
@@ -519,9 +442,14 @@ in
             box-shadow: inset 0 -3px transparent;
           }
 
-          #custom-updates {
-            color: @blue
+          #custom-colour-temperature {
+            color: @yellow;
           }
+          
+          #custom-updates {
+            color: @blue;
+          }
+          
           #custom-notification {
             color: #dfdfdf;
             padding: 0px 6px;
@@ -529,8 +457,9 @@ in
           }
 
           #language {
-            color: @blue
+            color: @blue;
           }
+          
           #clock {
             color: @yellow;
           }
@@ -568,6 +497,7 @@ in
           #tray > .passive {
             -gtk-icon-effect: dim;
           }
+          
           #tray > .needs-attention {
             -gtk-icon-effect: highlight;
           }
@@ -630,14 +560,6 @@ in
             transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
           }
 
-          #custom-cava_mviz {
-            color: @pink;
-          }
-
-          #cava {
-            color: @pink;
-          }
-
           #mpris {
             color: @pink;
           }
@@ -673,6 +595,7 @@ in
           #pulseaudio.bluetooth {
             color: @pink;
           }
+          
           #pulseaudio.muted {
             color: @red;
           }
@@ -682,12 +605,13 @@ in
           }
 
           #custom-waybar-mpris {
-            color:@lavender;
+            color: @lavender;
           }
 
           #network {
             color: @blue;
           }
+          
           #network.disconnected,
           #network.disabled {
             background-color: @surface0;

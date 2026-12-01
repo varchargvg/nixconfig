@@ -2,7 +2,7 @@
   home-manager.sharedModules = [
     (_: {
       programs.fastfetch = {
-        enable = true;
+        enable = false;
       };
       xdg.configFile = {
         "fastfetch/config.jsonc".source = ./config.jsonc;
