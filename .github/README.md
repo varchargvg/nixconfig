@@ -45,7 +45,7 @@ nmcli device wifi connect "SSID" password "PASSWORD"
 
 ```bash
 nix-shell -p git
-git clone https://github.com/<your-username>/<your-repo> ~/NixOS
+git clone https://github.com/varchargvg/nixconfig ~/NixOS
 cd ~/NixOS
 ```
 
