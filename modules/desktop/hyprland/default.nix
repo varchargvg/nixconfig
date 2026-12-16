@@ -12,7 +12,7 @@ let
 in
 {
   imports = [
-    ../../themes/catppuccin # Catppuccin GTK and QT themes
+    ../../themes/nothing # Nothing-style GTK and QT theme
     ./variables.nix
     ./programs/${bar}
     ./programs/wlogout

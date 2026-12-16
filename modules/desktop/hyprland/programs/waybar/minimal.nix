@@ -171,9 +171,9 @@ in
                 on-scroll = 1;
                 on-click-right = "mode";
                 format = {
-                  months = "<span color='#ffead3'><b>{}</b></span>";
-                  weekdays = "<span color='#ffcc66'><b>{}</b></span>";
-                  today = "<span color='#ff6699'><b>{}</b></span>";
+                  months = "<span color='#ffffff'><b>{}</b></span>";
+                  weekdays = "<span color='#cccccc'><b>{}</b></span>";
+                  today = "<span color='#D71921'><b>{}</b></span>";
                 };
               };
               actions = {
@@ -302,36 +302,36 @@ in
             padding: 0px;
           }
 
-          @define-color base   #1e1e2e;
-          @define-color mantle #181825;
-          @define-color crust  #11111b;
+          @define-color base   #000000;
+          @define-color mantle #000000;
+          @define-color crust  #000000;
 
-          @define-color text     #cdd6f4;
-          @define-color subtext0 #a6adc8;
-          @define-color subtext1 #bac2de;
+          @define-color text     #ffffff;
+          @define-color subtext0 #a3a3a3;
+          @define-color subtext1 #cccccc;
 
-          @define-color surface0 #313244;
-          @define-color surface1 #45475a;
-          @define-color surface2 #585b70;
+          @define-color surface0 #141414;
+          @define-color surface1 #1f1f1f;
+          @define-color surface2 #2b2b2b;
 
-          @define-color overlay0 #6c7086;
-          @define-color overlay1 #7f849c;
-          @define-color overlay2 #9399b2;
+          @define-color overlay0 #5c5c5c;
+          @define-color overlay1 #707070;
+          @define-color overlay2 #858585;
 
-          @define-color blue      #89b4fa;
-          @define-color lavender  #b4befe;
-          @define-color sapphire  #74c7ec;
-          @define-color sky       #89dceb;
-          @define-color teal      #94e2d5;
-          @define-color green     #a6e3a1;
-          @define-color yellow    #f9e2af;
-          @define-color peach     #fab387;
-          @define-color maroon    #eba0ac;
-          @define-color red       #f38ba8;
-          @define-color mauve     #cba6f7;
-          @define-color pink      #f5c2e7;
-          @define-color flamingo  #f2cdcd;
-          @define-color rosewater #f5e0dc;
+          @define-color blue      #ffffff;
+          @define-color lavender  #ffffff;
+          @define-color sapphire  #e0e0e0;
+          @define-color sky       #cccccc;
+          @define-color teal      #b8b8b8;
+          @define-color green     #ffffff;
+          @define-color yellow    #e0e0e0;
+          @define-color peach     #cccccc;
+          @define-color maroon    #D71921;
+          @define-color red       #D71921;
+          @define-color mauve     #D71921;
+          @define-color pink      #cccccc;
+          @define-color flamingo  #e0e0e0;
+          @define-color rosewater #ffffff;
 
           window#waybar {
             transition-property: background-color;
@@ -350,7 +350,7 @@ in
           }
 
           tooltip label {
-            color: #cad3f5;
+            color: #ffffff;
             margin-right: 6px;
             margin-left: 6px;
           }
@@ -466,7 +466,7 @@ in
 
           #custom-icon {
             font-size: 16px;
-            color: #cba6f7;
+            color: #D71921;
           }
 
           #custom-gpuinfo {

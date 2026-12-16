@@ -1,0 +1,10 @@
+/* Nothing-style colours: black, white, one red accent */
+
+* {
+    background:     #000000FF;
+    background-alt: #141414FF;
+    foreground:     #FFFFFFFF;
+    selected:       #D71921FF;
+    active:         #FFFFFFFF;
+    urgent:         #D71921FF;
+}

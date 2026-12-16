@@ -9,7 +9,7 @@
       programs.helix = {
         enable = true;
         settings = {
-          theme = "catppuccin_mocha";
+          theme = "base16_terminal";
           editor = {
             auto-completion = true;
             smart-tab.enable = false;
