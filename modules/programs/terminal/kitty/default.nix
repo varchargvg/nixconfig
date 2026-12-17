@@ -46,6 +46,7 @@
           enable_audio_bell = false;
           mouse_hide_wait = 60;
           update_check_interval = 0;
+          remember_window_size = "no";
 
           ## Tabs
           tab_title_template = "{index}";
