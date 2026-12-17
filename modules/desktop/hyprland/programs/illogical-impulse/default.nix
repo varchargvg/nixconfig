@@ -199,6 +199,18 @@
               fi
             done
 
+            gen_colors="$targetPath/quickshell/ii/scripts/colors/generate_colors_material.py"
+            if [ -f "$gen_colors" ]; then
+              $DRY_RUN_CMD ${pkgs.gnused}/bin/sed -i "s/primary_paletteKeyColor/primaryPaletteKeyColor/g" "$gen_colors"
+            fi
+
+            if [ ! -f "$targetPath/qt6ct/qt6ct.conf" ] && [ -z "''${DRY_RUN:-}" ]; then
+              ${pkgs.coreutils}/bin/mkdir -p "$targetPath/qt6ct"
+              ${pkgs.coreutils}/bin/printf "[Appearance]
+icon_theme=Papirus-Dark
+" > "$targetPath/qt6ct/qt6ct.conf"
+            fi
+
             for qt_conf in "$targetPath/qt5ct/qt5ct.conf" "$targetPath/qt6ct/qt6ct.conf"; do
               if [ -f "$qt_conf" ]; then
                 $DRY_RUN_CMD ${pkgs.gnused}/bin/sed -i 's/^icon_theme=OneUI$/icon_theme=OneUI-dark/' "$qt_conf"
