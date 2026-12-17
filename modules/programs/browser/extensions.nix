@@ -96,7 +96,7 @@
         userSettings = rec {
           uiTheme = "dark";
           uiAccentCustom = true;
-          uiAccentCustom0 = "#CA9EE6";
+          uiAccentCustom0 = "#D71921";
           cloudStorageEnabled = lib.mkForce false;
           advancedUserEnabled = true;
           userFiltersTrusted = true;
@@ -201,12 +201,12 @@
           textStroke = 0;
           engine = "dynamicTheme";
           stylesheet = "";
-          darkSchemeBackgroundColor = "#1e1e2e";
-          darkSchemeTextColor = "#cdd6f4";
+          darkSchemeBackgroundColor = "#000000";
+          darkSchemeTextColor = "#ffffff";
           lightSchemeBackgroundColor = "#eff1f5";
           lightSchemeTextColor = "#4c4f69";
           scrollbarColor = "";
-          selectionColor = "#585b70"; # For the light scheme: #acb0be
+          selectionColor = "#2b2b2b"; # For the light scheme: #acb0be
           styleSystemControls = true;
           lightColorScheme = "Default";
           darkColorScheme = "Default";

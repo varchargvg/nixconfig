@@ -4,62 +4,62 @@ local config = {}
 
 -- Colors (Catppuccin Mocha)
 config.colors = {
-  foreground = '#cdd6f4',
-  background = '#1e1e2e',
+  foreground = '#ffffff',
+  background = '#000000',
 
-  cursor_bg = '#f5e0dc',
-  cursor_fg = '#1e1e2e',
-  cursor_border = '#f5e0dc',
+  cursor_bg = '#ffffff',
+  cursor_fg = '#000000',
+  cursor_border = '#ffffff',
 
-  selection_fg = '#1e1e2e',
-  selection_bg = '#f5e0dc',
+  selection_fg = '#000000',
+  selection_bg = '#ffffff',
 
   ansi = {
-    '#45475a', -- black (Surface1)
-    '#f38ba8', -- red
-    '#a6e3a1', -- green
-    '#f9e2af', -- yellow
-    '#89b4fa', -- blue
-    '#f5c2e7', -- pink
-    '#94e2d5', -- teal
-    '#bac2de', -- white (Subtext1)
+    '#1f1f1f', -- black (Surface1)
+    '#D71921', -- red
+    '#ffffff', -- green
+    '#e0e0e0', -- yellow
+    '#ffffff', -- blue
+    '#cccccc', -- pink
+    '#b8b8b8', -- teal
+    '#cccccc', -- white (Subtext1)
   },
 
   brights = {
-    '#585b70', -- black (Surface2)
-    '#f38ba8', -- red
-    '#a6e3a1', -- green
-    '#f9e2af', -- yellow
-    '#89b4fa', -- blue
-    '#f5c2e7', -- pink
-    '#94e2d5', -- teal
-    '#a6adc8', -- white (Subtext0)
+    '#2b2b2b', -- black (Surface2)
+    '#D71921', -- red
+    '#ffffff', -- green
+    '#e0e0e0', -- yellow
+    '#ffffff', -- blue
+    '#cccccc', -- pink
+    '#b8b8b8', -- teal
+    '#a3a3a3', -- white (Subtext0)
   },
 
   tab_bar = {
     active_tab = {
-      bg_color = '#cba6f7',
-      fg_color = '#1e1e2e',
+      bg_color = '#D71921',
+      fg_color = '#000000',
     },
 
     inactive_tab = {
-      bg_color = '#313244',
-      fg_color = '#bac2de',
+      bg_color = '#141414',
+      fg_color = '#cccccc',
     },
 
     inactive_tab_hover = {
-      bg_color = '#45475a',
-      fg_color = '#cdd6f4',
+      bg_color = '#1f1f1f',
+      fg_color = '#ffffff',
     },
 
     new_tab = {
-      bg_color = '#313244',
-      fg_color = '#89b4fa',
+      bg_color = '#141414',
+      fg_color = '#ffffff',
     },
 
     new_tab_hover = {
-      bg_color = '#45475a',
-      fg_color = '#89b4fa',
+      bg_color = '#1f1f1f',
+      fg_color = '#ffffff',
     },
   },
 }
@@ -141,8 +141,8 @@ wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_wid
 
   if tab.is_active then
     return {
-      { Background = { Color = '#cba6f7' } },
-      { Foreground = { Color = '#1e1e2e' } },
+      { Background = { Color = '#D71921' } },
+      { Foreground = { Color = '#000000' } },
       { Text = ' ' .. title .. ' ' },
     }
   end

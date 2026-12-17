@@ -35,16 +35,16 @@ in
             theme-provider = "wayle";
             rounding = "sm";
             palette = {
-              bg = "#11111b";
-              surface = "#181825";
-              elevated = "#1e1e2e";
-              fg = "#cdd6f4";
-              fg-muted = "#bac2de";
-              primary = "#b4befe";
-              red = "#f38ba8";
-              yellow = "#f9e2af";
-              green = "#a6e3a1";
-              blue = "#74c7ec";
+              bg = "#000000";
+              surface = "#000000";
+              elevated = "#000000";
+              fg = "#ffffff";
+              fg-muted = "#cccccc";
+              primary = "#ffffff";
+              red = "#D71921";
+              yellow = "#e0e0e0";
+              green = "#ffffff";
+              blue = "#e0e0e0";
             };
           };
 

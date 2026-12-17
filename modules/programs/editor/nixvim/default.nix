@@ -25,7 +25,7 @@ in
 
         # 3. Wrapper for Sly-Harvey's Nixvim (mapped ONLY to 'nixvim')
         (pkgs.writeShellScriptBin "nixvim" ''
-          exec ${sly-nixvim}/bin/nvim "$@"
+          exec ${sly-nixvim}/bin/nvim -c "luafile ${./nothing.lua}" "$@"
         '')
       ];
 
@@ -34,6 +34,8 @@ in
         source = ../../../../modules/nvim-dev;
         recursive = true;
       };
+
+      xdg.configFile."nvim/colors/nothing.lua".source = ./nothing.lua;
 
       xdg.desktopEntries = {
         "nixvim" = {

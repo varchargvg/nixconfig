@@ -17,12 +17,12 @@ configuration {
 
 /*****----- Global Properties -----*****/
 * {
-    background:     #1E2127FF;
-    background-alt: #282B31FF;
+    background:     #000000ff;
+    background-alt: #141414ff;
     foreground:     #FFFFFFFF;
-    selected:       #61AFEFFF;
-    active:         #98C379FF;
-    urgent:         #E06C75FF;
+    selected:       #ffffffff;
+    active:         #ffffffff;
+    urgent:         #D71921ff;
 }
 
 * {

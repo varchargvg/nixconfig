@@ -19,12 +19,12 @@ configuration {
 @import                          "shared/fonts.rasi"
 
 * {
-    background:                  rgba(30, 29, 47, 80%);
-    background-alt:              rgba(40, 40, 57, 80%);
-    foreground:                  #D9E0EEFF;
-    selected:                    rgba(122, 162, 247, 80%);
-    active:                      rgba(171, 233, 179, 80%);
-    urgent:                      rgba(242, 143, 173, 80%);
+    background:                  rgba(0, 0, 0, 80%);
+    background-alt:              rgba(20, 20, 20, 80%);
+    foreground:                  #ffffffff;
+    selected:                    rgba(215, 25, 33, 80%);
+    active:                      rgba(255, 255, 255, 80%);
+    urgent:                      rgba(215, 25, 33, 80%);
 }
 
 /*****----- Main Window -----*****/

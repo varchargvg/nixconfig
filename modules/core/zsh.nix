@@ -96,9 +96,9 @@
             export XMONAD_CACHE_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/xmonad"
 
             export FZF_DEFAULT_OPTS=" \
-            --color=bg+:#363a4f,bg:#24273a,spinner:#f4dbd6,hl:#ed8796 \
-            --color=fg:#cad3f5,header:#ed8796,info:#c6a0f6,pointer:#f4dbd6 \
-            --color=marker:#f4dbd6,fg+:#cad3f5,prompt:#c6a0f6,hl+:#ed8796"
+            --color=bg+:#141414,bg:#000000,spinner:#ffffff,hl:#D71921 \
+            --color=fg:#ffffff,header:#D71921,info:#D71921,pointer:#ffffff \
+            --color=marker:#ffffff,fg+:#ffffff,prompt:#D71921,hl+:#D71921"
           '';
           shellGlobalAliases = {
             UUID = "$(uuidgen | tr -d \\n)";

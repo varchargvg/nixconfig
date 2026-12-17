@@ -17,9 +17,9 @@ in
         };
         settings = {
           global = {
-            frame_color = "#89b4fa";
+            frame_color = "#ffffff";
             separator_color = "frame";
-            highlight = "#89b4fa";
+            highlight = "#ffffff";
             rounded = "yes";
             origin = "top-right";
             alignment = "left";
@@ -70,19 +70,19 @@ in
           };
 
           urgency_critical = {
-            background = "#1e1e2e";
-            foreground = "#cdd6f4";
-            frame_color = "#fab387";
+            background = "#000000";
+            foreground = "#ffffff";
+            frame_color = "#cccccc";
             timeout = "0";
           };
           urgency_low = {
-            background = "#1e1e2e";
-            foreground = "#cdd6f4";
+            background = "#000000";
+            foreground = "#ffffff";
             timeout = "4";
           };
           urgency_normal = {
-            background = "#1e1e2e";
-            foreground = "#cdd6f4";
+            background = "#000000";
+            foreground = "#ffffff";
             timeout = "8";
           };
         };
