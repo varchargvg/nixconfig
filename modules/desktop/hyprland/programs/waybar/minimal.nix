@@ -228,7 +228,7 @@ in
             "pulseaudio" = {
               format = "{icon} {volume}%";
               format-muted = "󰖁 ";
-              on-click = "${pkgs.pavucontrol}/bin/pavucontrol -t 3";
+              on-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
               tooltip-format = "{icon} {desc} // {volume}%";
               scroll-step = 4;
               format-icons = {
@@ -250,7 +250,7 @@ in
               format = "{format_source}";
               format-source = "󰍬 {volume}%";
               format-source-muted = "󰍭";
-              on-click = "${pkgs.pavucontrol}/bin/pavucontrol -t 4";
+              on-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
               tooltip-format = "{format_source} {source_desc} // {source_volume}%";
               scroll-step = 5;
             };

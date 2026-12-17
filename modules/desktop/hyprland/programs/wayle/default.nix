@@ -123,7 +123,7 @@ in
 
             # Volume
             volume = {
-              right-click = "pavucontrol";
+              right-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
             };
 
             # Network (show label + wifi info)

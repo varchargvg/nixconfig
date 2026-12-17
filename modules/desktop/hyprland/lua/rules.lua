@@ -201,12 +201,10 @@ hl.window_rule({
 	float = true,
 })
 hl.window_rule({
-	match = { class = "^(pavucontrol|org.pulseaudio.pavucontrol)$" },
-	opacity = "0.80 0.70",
-})
-hl.window_rule({
-	match = { class = "^(pavucontrol)$" },
+	match = { class = "^(wiremix)$" },
 	float = true,
+	center = true,
+	size = "800 500",
 })
 hl.window_rule({
 	match = { class = "^(bluetui)$" },

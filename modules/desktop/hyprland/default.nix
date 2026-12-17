@@ -29,7 +29,7 @@ in
     hyprshutdown
     hyprsunset
     hyprpicker
-    pavucontrol
+    wiremix
     swappy
     cliphist
     wl-clipboard

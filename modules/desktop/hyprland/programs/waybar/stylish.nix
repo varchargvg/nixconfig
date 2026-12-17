@@ -322,7 +322,7 @@ in
               };
               min-length = 7;
               max-length = 7;
-              on-click = "${pkgs.pavucontrol}/bin/pavucontrol -t 3";
+              on-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
               tooltip-format = "Output Device: {desc}";
             };
 
@@ -333,7 +333,7 @@ in
               min-length = 7;
               max-length = 7;
               scroll-step = 1;
-              on-click = "${pkgs.pavucontrol}/bin/pavucontrol -t 4";
+              on-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
               # on-click = "${pkgs.pamixer}/bin/pamixer --default-source --toggle-mute";
               tooltip-format = "Input Device: {desc}";
             };
@@ -364,7 +364,7 @@ in
                 headset = "󰋎";
                 headset-muted = "󰋐";
               };
-              on-click = "${pkgs.pavucontrol}/bin/pavucontrol -t 3";
+              on-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
               on-scroll-up = "wpctl set-volume @DEFAULT_SINK@ 1%+";
               on-scroll-down = "wpctl set-volume @DEFAULT_SINK@ 1%-";
               tooltip-format = "{icon} {node_name} // {volume}%";
