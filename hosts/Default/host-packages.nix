@@ -85,6 +85,7 @@ in
     gnirehtet
     
     feh
+    chromium
 
     # ludusavi
     # godot
