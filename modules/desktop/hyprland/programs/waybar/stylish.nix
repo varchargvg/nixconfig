@@ -253,7 +253,7 @@ in
               format-connected = "󰂱";
               min-length = 2;
               max-length = 2;
-              on-click = "blueman-manager";
+              on-click = "sh -c 'pkill -x bluetui || kitty --class=bluetui -e bluetui'";
               on-click-right = "bluetoothctl power off && notify-send 'Bluetooth Off' -i 'network-bluetooth-inactive' -r 1925";
               tooltip-format = "Device Addr: {device_address}";
               tooltip-format-disabled = "Bluetooth Disabled";

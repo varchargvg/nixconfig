@@ -133,7 +133,7 @@ in
                 {
                   label = "";
                   type = "toggle";
-                  command = "blueman-manager";
+                  command = "sh -c 'pkill -x bluetui || kitty --class=bluetui -e bluetui'";
                   update-command = "sh -c 'bluetoothctl show | grep -q \\\"Powered: yes\\\" && echo true || echo false'";
                 }
 

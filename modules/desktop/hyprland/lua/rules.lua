@@ -209,16 +209,10 @@ hl.window_rule({
 	float = true,
 })
 hl.window_rule({
-	match = { class = "^(blueman-manager|.blueman-manager-wrapped)$" },
-	opacity = "0.80 0.70",
-})
-hl.window_rule({
-	match = { class = "^(blueman-manager)$" },
+	match = { class = "^(bluetui)$" },
 	float = true,
-})
-hl.window_rule({
-	match = { class = "^(.blueman-manager-wrapped)$" },
-	float = true,
+	center = true,
+	size = "700 500",
 })
 hl.window_rule({
 	match = { class = "^(nm-applet)$" },

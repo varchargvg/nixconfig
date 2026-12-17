@@ -222,7 +222,7 @@ in
               format-disabled = "󰂲";
               tooltip-format = "󰂯 {device_alias}";
               tooltip-format-connected = "󰂱 {device_enumerate}";
-              on-click = "blueman-manager";
+              on-click = "sh -c 'pkill -x bluetui || kitty --class=bluetui -e bluetui'";
             };
 
             "pulseaudio" = {

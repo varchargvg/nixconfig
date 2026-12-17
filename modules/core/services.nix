@@ -27,7 +27,7 @@
         PermitRootLogin = "prohibit-password"; # "yes", "without-password", "prohibit-password", "forced-commands-only", "no"
       };
     };
-    blueman.enable = true; # Bluetooth Support
+    blueman.enable = false; # Bluetooth Support
     tumbler.enable = true; # Image/video preview
 
     pulseaudio.enable = false;
