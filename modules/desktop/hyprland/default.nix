@@ -6,7 +6,7 @@
 }:
 {
   imports = [
-    ../../themes/nothing # Nothing-style GTK and QT theme
+    ../../themes/dynamic # Base GTK/cursor defaults for dynamic theming
     ./programs/illogical-impulse
   ];
 

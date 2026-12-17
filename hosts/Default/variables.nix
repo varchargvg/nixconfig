@@ -24,7 +24,7 @@
   videoDriver = "intel"; # nvidia, amdgpu, intel
   nvidiaChannel = "legacy_580"; # stable, latest, beta, legacy_xxx
   bluetoothSupport = true; # Whether your motherboard supports bluetooth
-  batterySupport = false; # Whether device has a battery (laptop)
+  batterySupport = true; # Whether device has a battery (laptop)
 
   # Localization
   timezone = "Asia/Kolkata";
