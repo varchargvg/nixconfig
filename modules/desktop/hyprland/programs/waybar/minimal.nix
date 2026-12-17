@@ -154,10 +154,10 @@ in
             };
 
             "idle_inhibitor" = {
-              format = "{icon}";
+              format = "<span font_family='Material Symbols Rounded' size='13pt'>{icon}</span>";
               format-icons = {
-                activated = "󰅶";
-                deactivated = "󰾪";
+                activated = "coffee";
+                deactivated = "bedtime";
               };
             };
 
@@ -187,67 +187,61 @@ in
 
             "cpu" = {
               interval = 5;
-              format = "󰘚 {usage}%";
+              format = "<span font_family='Material Symbols Rounded' size='13pt'>developer_board</span> {usage}%";
             };
 
             "memory" = {
               interval = 15;
-              format = "󰍛 {percentage}%";
+              format = "<span font_family='Material Symbols Rounded' size='13pt'>memory</span> {percentage}%";
               tooltip-format = "󰍛 {used:.1f}GB / {total:.1f}GB";
             };
 
             "backlight" = {
-              format = "{icon} {percent}%";
-              format-icons = [
-                "󰃞"
-                "󰃟"
-                "󰃠"
-              ];
+              format = "<span font_family='Material Symbols Rounded' size='13pt'>{icon}</span> {percent}%";
+              format-icons = [ "brightness_low" "brightness_medium" "brightness_high" ];
               on-scroll-up = "${pkgs.brightnessctl}/bin/brightnessctl set 2%+";
               on-scroll-down = "${pkgs.brightnessctl}/bin/brightnessctl set 2%-";
             };
 
             "network" = {
-              format-wifi = "󰤨 ";
-              format-ethernet = "󱘖 Wired";
+              format-wifi = "<span font_family='Material Symbols Rounded' size='13pt'>{icon}</span>";
+              format-icons = [ "signal_wifi_0_bar" "signal_wifi_4_bar" ];
+              format-ethernet = "<span font_family='Material Symbols Rounded' size='13pt'>settings_ethernet</span>";
               format-linked = "󰤪 Secure";
-              format-disconnected = "󰤮 Off";
+              format-disconnected = "<span font_family='Material Symbols Rounded' size='13pt'>wifi_off</span>";
               format-alt = "󰤨 {signalStrength}%";
               tooltip-format = "󱘖 {ipaddr}  {bandwidthUpBytes}  {bandwidthDownBytes}";
             };
 
             "bluetooth" = {
-              format = "󰂯";
-              format-connected = "󰂱 {num_connections}";
-              format-disabled = "󰂲";
+              format = "<span font_family='Material Symbols Rounded' size='13pt'>bluetooth</span>";
+              format-connected = "<span font_family='Material Symbols Rounded' size='13pt'>bluetooth_connected</span>";
+              format-disabled = "<span font_family='Material Symbols Rounded' size='13pt'>bluetooth_disabled</span>";
               tooltip-format = "󰂯 {device_alias}";
               tooltip-format-connected = "󰂱 {device_enumerate}";
               on-click = "sh -c 'pkill -x bluetui || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=700 -o initial_window_height=500 --class=bluetui -e bluetui'";
             };
 
             "pulseaudio" = {
-              format = "{icon} {volume}%";
-              format-muted = "󰖁 ";
+              format = "<span font_family='Material Symbols Rounded' size='13pt'>{icon}</span> {volume}%";
+              format-muted = "<span font_family='Material Symbols Rounded' size='13pt'>volume_off</span> {volume}%";
               on-click = "sh -c 'pkill -x wiremix || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=800 -o initial_window_height=500 --class=wiremix -e wiremix'";
               tooltip-format = "{icon} {desc} // {volume}%";
               scroll-step = 4;
               format-icons = {
-                headphone = "󰋋";
-                hands-free = "󰋎";
-                headset = "󰋋";
-                phone = "󰏲";
-                portable = "󰏲";
-                car = "󰄋";
-                default = [
-                  "󰕿"
-                  "󰖀"
-                  "󰕾"
-                ];
+                headphone = "headphones";
+                hands-free = "headset_mic";
+                headset = "headset_mic";
+                phone = "call";
+                portable = "speaker";
+                car = "directions_car";
+                default = [ "volume_mute" "volume_down" "volume_up" ];
               };
             };
 
             "pulseaudio#microphone" = {
-              format = "{format_source}";
+              format = "<span font_family='Material Symbols Rounded' size='13pt'>{icon}</span> {volume}%";
+              format-icons = [ "volume_mute" "volume_down" "volume_up" ];
               format-source = "󰍬 {volume}%";
               format-source-muted = "󰍭";
               on-click = "sh -c 'pkill -x wiremix || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=800 -o initial_window_height=500 --class=wiremix -e wiremix'";
@@ -266,398 +260,22 @@ in
                 warning = 30;
                 critical = 20;
               };
-              format = "{icon} {capacity}%";
-              format-charging = "󰂄 {capacity}%";
-              format-plugged = "󰂄 {capacity}%";
+              format = "<span font_family='Material Symbols Rounded' size='13pt'>{icon}</span> {capacity}%";
+              format-charging = "<span font_family='Material Symbols Rounded' size='13pt'>battery_charging_full</span> {capacity}%";
+              format-plugged = "<span font_family='Material Symbols Rounded' size='13pt'>power</span> {capacity}%";
               format-alt = "{time} {icon}";
-              format-icons = [
-                "󰂎"
-                "󰁺"
-                "󰁻"
-                "󰁼"
-                "󰁽"
-                "󰁾"
-                "󰁿"
-                "󰂀"
-                "󰂁"
-                "󰂂"
-                "󰁹"
-              ];
+              format-icons = [ "battery_0_bar" "battery_1_bar" "battery_2_bar" "battery_3_bar" "battery_4_bar" "battery_5_bar" "battery_6_bar" "battery_full" ];
             };
 
             "custom/power" = {
-              format = "󰐥";
+              format = "<span font_family='Material Symbols Rounded' size='13pt'>power_settings_new</span>";
               on-click = "wlogout -b 4";
               interval = 86400; 
               tooltip = false;
             };
           };
         };
-        style = ''
-          * {
-            font-family: "Material Symbols Rounded", "Maple Mono Nerd Font", monospace;
-            font-size: 14px;
-            font-weight: bold;
-            margin: 0px;
-            padding: 0px;
-          }
-
-          @define-color base   #000000;
-          @define-color mantle #000000;
-          @define-color crust  #000000;
-
-          @define-color text     #ffffff;
-          @define-color subtext0 #a3a3a3;
-          @define-color subtext1 #cccccc;
-
-          @define-color surface0 #141414;
-          @define-color surface1 #1f1f1f;
-          @define-color surface2 #2b2b2b;
-
-          @define-color overlay0 #5c5c5c;
-          @define-color overlay1 #707070;
-          @define-color overlay2 #858585;
-
-          @define-color blue      #ffffff;
-          @define-color lavender  #ffffff;
-          @define-color sapphire  #e0e0e0;
-          @define-color sky       #cccccc;
-          @define-color teal      #b8b8b8;
-          @define-color green     #ffffff;
-          @define-color yellow    #e0e0e0;
-          @define-color peach     #cccccc;
-          @define-color maroon    #D71921;
-          @define-color red       #D71921;
-          @define-color mauve     #D71921;
-          @define-color pink      #cccccc;
-          @define-color flamingo  #e0e0e0;
-          @define-color rosewater #ffffff;
-
-          window#waybar {
-            transition-property: background-color;
-            transition-duration: 0.5s;
-            background-color: @base;
-            border-radius: 0px;
-          }
-
-          window#waybar.hidden {
-            opacity: 0.2;
-          }
-
-          tooltip {
-            background: @theme_base_color;
-            border-radius: 9px;
-          }
-
-          tooltip label {
-            color: #ffffff;
-            margin-right: 6px;
-            margin-left: 6px;
-          }
-
-          .modules-left {
-            padding-right: 16px;
-            padding-left: 3px;
-          }
-          
-          .modules-center {
-            padding-right: 6px;
-            padding-left: 6px;
-          }
-          
-          .modules-right {
-            padding-right: 16px;
-            padding-left: 16px;
-          }
-
-          #backlight,
-          #backlight-slider,
-          #battery,
-          #bluetooth,
-          #clock,
-          #cpu,
-          #disk,
-          #idle_inhibitor,
-          #keyboard-state,
-          #memory,
-          #mode,
-          #mpris,
-          #network,
-          #pulseaudio,
-          #pulseaudio-slider,
-          #taskbar button,
-          #taskbar,
-          #temperature,
-          #tray,
-          #window,
-          #wireplumber,
-          #workspaces,
-          #custom-backlight,
-          #custom-cycle_wall,
-          #custom-gpuinfo,
-          #custom-keybinds,
-          #custom-keyboard,
-          #custom-light_dark,
-          #custom-lock,
-          #custom-menu,
-          #custom-power_vertical,
-          #custom-power,
-          #custom-swaync,
-          #custom-updater,
-          #custom-weather,
-          #custom-colour-temperature {
-            padding-top: 3px;
-            padding-bottom: 3px;
-            padding-right: 6px;
-            padding-left: 6px;
-          }
-
-          #idle_inhibitor {
-            color: @blue;
-          }
-
-          #bluetooth,
-          #backlight {
-            color: @blue;
-          }
-
-          #battery {
-            color: @green;
-          }
-
-          @keyframes blink {
-            to {
-              color: @surface0;
-            }
-          }
-
-          #battery.critical:not(.charging) {
-            background-color: @red;
-            color: @theme_text_color;
-            animation-name: blink;
-            animation-duration: 0.5s;
-            animation-timing-function: linear;
-            animation-iteration-count: infinite;
-            animation-direction: alternate;
-            box-shadow: inset 0 -3px transparent;
-          }
-
-          #custom-colour-temperature {
-            color: @yellow;
-          }
-          
-          #custom-updates {
-            color: @blue;
-          }
-          
-          #custom-notification {
-            color: #dfdfdf;
-            padding: 0px 6px;
-            border-radius: 5px;
-          }
-
-          #language {
-            color: @blue;
-          }
-          
-          #clock {
-            color: @yellow;
-          }
-
-          #custom-icon {
-            font-size: 16px;
-            color: #D71921;
-          }
-
-          #custom-gpuinfo {
-            color: @maroon;
-          }
-
-          #cpu {
-            color: @yellow;
-          }
-
-          #custom-keyboard,
-          #memory {
-            color: @green;
-          }
-
-          #disk {
-            color: @sapphire;
-          }
-
-          #temperature {
-            color: @teal;
-          }
-
-          #temperature.critical {
-            background-color: @red;
-          }
-
-          #tray > .passive {
-            -gtk-icon-effect: dim;
-          }
-          
-          #tray > .needs-attention {
-            -gtk-icon-effect: highlight;
-          }
-
-          #keyboard-state {
-            color: @flamingo;
-          }
-
-          #workspaces button {
-            box-shadow: none;
-            text-shadow: none;
-            padding: 0px;
-            border-radius: 10px;
-            padding-left: 5px;
-            padding-right: 5px;
-            animation: gradient_f 20s ease-in infinite;
-            transition: all 0.5s cubic-bezier(.55,-0.68,.48,1.682);
-          }
-
-          #workspaces button:hover {
-            border-radius: 11px;
-            color: @overlay0;
-            background-color: @surface0;
-            padding-left: 3px;
-            padding-right: 3px;
-            animation: gradient_f 20s ease-in infinite;
-            transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
-          }
-
-          #workspaces button.persistent {
-            color: @surface1;
-            border-radius: 11px;
-          }
-
-          #workspaces button.active {
-            color: @peach;
-            border-radius: 11px;
-            padding-left: 9px;
-            padding-right: 9px;
-            animation: gradient_f 20s ease-in infinite;
-            transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
-          }
-
-          #workspaces button.urgent {
-            color: @red;
-            border-radius: 0px;
-          }
-
-          #taskbar button.active {
-            padding-left: 9px;
-            padding-right: 9px;
-            animation: gradient_f 20s ease-in infinite;
-            transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
-          }
-
-          #taskbar button:hover {
-            padding-left: 3px;
-            padding-right: 3px;
-            animation: gradient_f 20s ease-in infinite;
-            transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
-          }
-
-          #mpris {
-            color: @pink;
-          }
-
-          #custom-menu {
-            color: @rosewater;
-          }
-
-          #custom-power {
-            color: @red;
-          }
-
-          #custom-updater {
-            color: @red;
-          }
-
-          #custom-light_dark {
-            color: @blue;
-          }
-
-          #custom-weather {
-            color: @lavender;
-          }
-
-          #custom-lock {
-            color: @maroon;
-          }
-
-          #pulseaudio {
-            color: @lavender;
-          }
-
-          #pulseaudio.bluetooth {
-            color: @pink;
-          }
-          
-          #pulseaudio.muted {
-            color: @red;
-          }
-
-          #window {
-            color: @mauve;
-          }
-
-          #custom-waybar-mpris {
-            color: @lavender;
-          }
-
-          #network {
-            color: @blue;
-          }
-          
-          #network.disconnected,
-          #network.disabled {
-            background-color: @surface0;
-            color: @text;
-          }
-
-          #pulseaudio-slider slider {
-            min-width: 0px;
-            min-height: 0px;
-            opacity: 0;
-            background-image: none;
-            border: none;
-            box-shadow: none;
-          }
-
-          #pulseaudio-slider trough {
-            min-width: 90px;
-            min-height: 6px;
-            border-radius: 6px;
-          }
-
-          #pulseaudio-slider highlight {
-            min-height: 11px;
-            border-radius: 6px;
-          }
-
-          #backlight-slider slider {
-            min-width: 0px;
-            min-height: 0px;
-            opacity: 0;
-            background-image: none;
-            border: none;
-            box-shadow: none;
-          }
-
-          #backlight-slider trough {
-            min-width: 90px;
-            min-height: 11px;
-            border-radius: 6px;
-          }
-
-          #backlight-slider highlight {
-            min-width: 11px;
-            border-radius: 6px;
-          }
-        '';
+        style = builtins.readFile ./quickshell.css;
       };
     })
   ];

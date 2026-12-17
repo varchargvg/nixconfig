@@ -1,0 +1,166 @@
+/* Quickshell-inspired Nothing Bar */
+@define-color island_bg        rgba(12, 12, 12, 0.90);
+@define-color island_border    rgba(255, 255, 255, 0.08);
+@define-color track_bg         rgba(255, 255, 255, 0.06);
+@define-color hover_bg         rgba(255, 255, 255, 0.12);
+@define-color text_primary     #f2f2f2;
+@define-color text_muted       #9e9e9e;
+@define-color accent_red       #d71921;
+@define-color accent_red_soft  rgba(215, 25, 33, 0.20);
+
+* {
+  font-family: "monospace";
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 0;
+  border: none;
+  box-shadow: none;
+}
+
+window#waybar {
+  background-color: transparent;
+  color: @text_primary;
+}
+
+/* Three cohesive floating islands */
+.modules-left,
+.modules-center,
+.modules-right {
+  background-color: @island_bg;
+  border: 1px solid @island_border;
+  border-radius: 18px;
+  padding: 3px 6px;
+  margin-top: 6px;
+  margin-bottom: 0px;
+}
+
+.modules-left {
+  margin-left: 10px;
+}
+
+.modules-right {
+  margin-right: 10px;
+}
+
+/* Strip separate box chrome from modules inside each island */
+.modules-left > widget > *,
+.modules-center > widget > *,
+.modules-right > widget > * {
+  background-color: transparent;
+  color: @text_primary;
+  padding: 3px 10px;
+  margin: 0px 1px;
+  border-radius: 14px;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.modules-left > widget > *:hover,
+.modules-center > widget > *:hover,
+.modules-right > widget > *:hover {
+  background-color: @hover_bg;
+}
+
+/* Pill-in-pill workspace track */
+#workspaces {
+  background-color: @track_bg;
+  border-radius: 14px;
+  padding: 2px 4px;
+  margin: 0px 2px;
+}
+
+#workspaces:hover {
+  background-color: @track_bg;
+}
+
+#workspaces button {
+  background-color: transparent;
+  color: @text_muted;
+  border-radius: 10px;
+  padding: 1px 7px;
+  margin: 0px 2px;
+  min-width: 14px;
+  transition: background-color 200ms ease, color 200ms ease, padding 200ms ease, min-width 200ms ease;
+}
+
+#workspaces button:hover {
+  background-color: @hover_bg;
+  color: @text_primary;
+}
+
+#workspaces button.active {
+  background-color: @text_primary;
+  color: #000000;
+  padding: 1px 14px;
+  min-width: 24px;
+}
+
+#workspaces button.urgent {
+  background-color: @accent_red;
+  color: #ffffff;
+}
+
+#clock {
+  color: @text_primary;
+  padding: 3px 12px;
+}
+
+#window {
+  color: @text_muted;
+  font-weight: 500;
+}
+
+window#waybar.empty #window {
+  padding: 0px;
+  margin: 0px;
+  background-color: transparent;
+}
+
+/* Deliberate red states */
+#pulseaudio.muted,
+#wireplumber.muted,
+#network.disconnected,
+#bluetooth.disabled,
+#bluetooth.off {
+  background-color: @accent_red_soft;
+  color: #ff4d55;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @text_primary;
+}
+
+#battery.warning:not(.charging) {
+  color: #ff4d55;
+}
+
+#battery.critical:not(.charging) {
+  background-color: @accent_red;
+  color: #ffffff;
+}
+
+#tray {
+  padding: 3px 8px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: @accent_red_soft;
+  border-radius: 10px;
+}
+
+/* Rounded floating tooltip */
+tooltip {
+  background-color: #0c0c0c;
+  border: 1px solid @island_border;
+  border-radius: 14px;
+}
+
+tooltip label {
+  color: @text_primary;
+  padding: 6px 10px;
+}
