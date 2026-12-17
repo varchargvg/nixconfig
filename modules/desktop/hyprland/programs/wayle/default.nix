@@ -123,7 +123,7 @@ in
 
             # Volume
             volume = {
-              right-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
+              right-click = "sh -c 'pkill -x wiremix || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=800 -o initial_window_height=500 --class=wiremix -e wiremix'";
             };
 
             # Network (show label + wifi info)

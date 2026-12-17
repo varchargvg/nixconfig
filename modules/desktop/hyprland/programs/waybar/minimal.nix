@@ -222,13 +222,13 @@ in
               format-disabled = "󰂲";
               tooltip-format = "󰂯 {device_alias}";
               tooltip-format-connected = "󰂱 {device_enumerate}";
-              on-click = "sh -c 'pkill -x bluetui || kitty --class=bluetui -e bluetui'";
+              on-click = "sh -c 'pkill -x bluetui || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=700 -o initial_window_height=500 --class=bluetui -e bluetui'";
             };
 
             "pulseaudio" = {
               format = "{icon} {volume}%";
               format-muted = "󰖁 ";
-              on-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
+              on-click = "sh -c 'pkill -x wiremix || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=800 -o initial_window_height=500 --class=wiremix -e wiremix'";
               tooltip-format = "{icon} {desc} // {volume}%";
               scroll-step = 4;
               format-icons = {
@@ -250,7 +250,7 @@ in
               format = "{format_source}";
               format-source = "󰍬 {volume}%";
               format-source-muted = "󰍭";
-              on-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
+              on-click = "sh -c 'pkill -x wiremix || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=800 -o initial_window_height=500 --class=wiremix -e wiremix'";
               tooltip-format = "{format_source} {source_desc} // {source_volume}%";
               scroll-step = 5;
             };

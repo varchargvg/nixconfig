@@ -253,7 +253,7 @@ in
               format-connected = "󰂱";
               min-length = 2;
               max-length = 2;
-              on-click = "sh -c 'pkill -x bluetui || kitty --class=bluetui -e bluetui'";
+              on-click = "sh -c 'pkill -x bluetui || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=700 -o initial_window_height=500 --class=bluetui -e bluetui'";
               on-click-right = "bluetoothctl power off && notify-send 'Bluetooth Off' -i 'network-bluetooth-inactive' -r 1925";
               tooltip-format = "Device Addr: {device_address}";
               tooltip-format-disabled = "Bluetooth Disabled";
@@ -322,7 +322,7 @@ in
               };
               min-length = 7;
               max-length = 7;
-              on-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
+              on-click = "sh -c 'pkill -x wiremix || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=800 -o initial_window_height=500 --class=wiremix -e wiremix'";
               tooltip-format = "Output Device: {desc}";
             };
 
@@ -333,7 +333,7 @@ in
               min-length = 7;
               max-length = 7;
               scroll-step = 1;
-              on-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
+              on-click = "sh -c 'pkill -x wiremix || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=800 -o initial_window_height=500 --class=wiremix -e wiremix'";
               # on-click = "${pkgs.pamixer}/bin/pamixer --default-source --toggle-mute";
               tooltip-format = "Input Device: {desc}";
             };
@@ -364,7 +364,7 @@ in
                 headset = "󰋎";
                 headset-muted = "󰋐";
               };
-              on-click = "sh -c 'pkill -x wiremix || kitty --class=wiremix -e wiremix'";
+              on-click = "sh -c 'pkill -x wiremix || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=800 -o initial_window_height=500 --class=wiremix -e wiremix'";
               on-scroll-up = "wpctl set-volume @DEFAULT_SINK@ 1%+";
               on-scroll-down = "wpctl set-volume @DEFAULT_SINK@ 1%-";
               tooltip-format = "{icon} {node_name} // {volume}%";

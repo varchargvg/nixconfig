@@ -133,7 +133,7 @@ in
                 {
                   label = "";
                   type = "toggle";
-                  command = "sh -c 'pkill -x bluetui || kitty --class=bluetui -e bluetui'";
+                  command = "sh -c 'pkill -x bluetui || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=700 -o initial_window_height=500 --class=bluetui -e bluetui'";
                   update-command = "sh -c 'bluetoothctl show | grep -q \\\"Powered: yes\\\" && echo true || echo false'";
                 }
 
