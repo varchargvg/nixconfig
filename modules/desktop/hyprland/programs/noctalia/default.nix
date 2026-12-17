@@ -29,20 +29,20 @@ in
           bar.default = {
             enabled = true;
             auto_hide = false;
-            background_opacity = 1.0;
-            thickness = 38;
+            background_opacity = 0.92;
+            thickness = 34;
             border = "outline";
-            border_width = 0.5;
-            font_weight = 500;
+            border_width = 1.0;
+            font_weight = 600;
             reserve_space = true;
             layer = "top";
             position = "top";
-            margin_edge = 10;
-            margin_ends = 10;
+            margin_edge = 8;
+            margin_ends = 12;
             margin_opposite_edge = 0;
-            padding = 14;
+            padding = 10;
             widget_spacing = 6;
-            radius = 12;
+            radius = 17;
             scale = 1.0;
             shadow = false;
             show_on_workspace_switch = true;
@@ -194,7 +194,7 @@ in
             lock_before_suspend = true;
             monitors = [ ];
             tint_intensity = 0.30000001192092896;
-            wallpaper = "${../../../../themes/wallpapers/quasar.webp}";
+            wallpaper = "${../../../../themes/wallpapers/nothing.png}";
           };
           lockscreen_widgets = {
             enabled = true;
@@ -355,23 +355,23 @@ in
               show_when_idle = true;
               width = 76;
             };
-            caffeine.scale = 1.1500000000000001;
+            caffeine.scale = 1.0;
             clipboard.enabled = false;
             clock = {
               anchor = true;
-              color = "secondary";
+              color = "#f2f2f2";
               format = "{:%a %d %b %R}";
             };
             control-center = {
               glyph = "lambda";
-              icon_color = "tertiary";
-              scale = 1.5;
+              icon_color = "#f2f2f2";
+              scale = 1.15;
             };
             keyboard_layout.enabled = false;
             launcher.enabled = false;
             media = {
-              art_size = 32;
-              capsule_padding = 8;
+              art_size = 24;
+              capsule_padding = 6;
               hide_when_no_media = true;
             };
             network.show_label = false;
@@ -391,8 +391,8 @@ in
               visualization = "none";
             };
             session = {
-              icon_color = "#ED8796";
-              scale = 1.5;
+              icon_color = "#D71921";
+              scale = 1.15;
               actions.right = "exec wlogout -b 4";
             };
             sysmon = {

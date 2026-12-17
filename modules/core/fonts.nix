@@ -10,15 +10,18 @@
       # Normal Fonts
       noto-fonts
       noto-fonts-color-emoji
+
+      # Icon Fonts
+      material-symbols
     ];
     fontconfig = {
       enable = true;
       antialias = true;
       defaultFonts = {
         monospace = [
-          
+
           "Maple Mono NF"
-        
+
         ];
         sansSerif = [
           "Noto Sans"

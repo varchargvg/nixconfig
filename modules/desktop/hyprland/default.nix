@@ -21,7 +21,7 @@ in
     ./programs/hyprlock
   ]
   ++ optional (
-    bar == "waybar"
+    bar == "waybar" || bar == "quickshell"
   ) ./programs/swaync;
 
   # Dependencies

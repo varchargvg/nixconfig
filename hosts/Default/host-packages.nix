@@ -86,6 +86,7 @@ in
     
     feh
     chromium
+    yazi
 
     # ludusavi
     # godot
