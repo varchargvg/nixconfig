@@ -15,6 +15,8 @@ in
     ../../themes/nothing # Nothing-style GTK and QT theme
     ./variables.nix
     ./programs/${bar}
+  ]
+  ++ lib.optionals (bar != "illogical-impulse") [
     ./programs/wlogout
     ./programs/rofi
     ./programs/hypridle
@@ -86,14 +88,16 @@ in
       services.awww.enable = true;
 
       # Hyprland config
-      xdg.configFile = {
+      xdg.configFile = 
+        lib.optionalAttrs (bar != "illogical-impulse") {
         "hypr/hyprland.lua".source = ./lua/hyprland.lua;
         "hypr/monitors.lua".source = ./lua/monitors.lua;
         "hypr/settings.lua".source = ./lua/settings.lua;
         "hypr/animations.lua".source = ./lua/animations.lua;
         "hypr/binds.lua".source = ./lua/binds.lua;
         "hypr/rules.lua".source = ./lua/rules.lua;
-
+        }
+        // {
         "hypr/icons" = {
           source = ./icons;
           recursive = true;

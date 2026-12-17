@@ -6,10 +6,12 @@
       # Nerd Fonts
       maple-mono.NF
       pkgs.nerd-fonts.jetbrains-mono
+      nerd-fonts.ubuntu
 
       # Normal Fonts
       noto-fonts
       noto-fonts-color-emoji
+      rubik
 
       # Icon Fonts
       material-symbols
