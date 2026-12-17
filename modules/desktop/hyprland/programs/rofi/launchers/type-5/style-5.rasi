@@ -11,6 +11,7 @@
 configuration {
 	modi:                       "drun";
     show-icons:                 true;
+    icon-theme: "Nothing-Mono";
     display-drun:               "";
     display-run:                "";
     display-filebrowser:        "";

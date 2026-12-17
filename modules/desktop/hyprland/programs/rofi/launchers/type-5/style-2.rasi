@@ -11,6 +11,7 @@
 configuration {
 	modi:                       "drun,filebrowser,window";
     show-icons:                 true;
+    icon-theme: "Nothing-Mono";
     display-drun:               "APPS";
     display-run:                "RUN";
     display-filebrowser:        "FILES";
