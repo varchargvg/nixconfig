@@ -1,4 +1,10 @@
 { ... }:
+let
+  leftCap = builtins.fromJSON ''"\ue0b6"'';
+  rightCap = builtins.fromJSON ''"\ue0b4"'';
+  homeIcon = builtins.fromJSON ''"\uf015"'';
+  dot = builtins.fromJSON ''"\u2022"'';
+in
 {
   home-manager.sharedModules = [
     (_: {
@@ -7,15 +13,17 @@
         settings = {
           add_newline = false;
           scan_timeout = 10;
-          format = "$username$hostname$directory$git_branch$git_state$git_status$cmd_duration$python$nix_shell$character";
+          format = "[${leftCap}](fg:#e0e0e0)[ nix${dot}os ](bg:#e0e0e0 fg:#000000 bold)[${rightCap}](fg:#e0e0e0) $directory($git_branch$git_state$git_status )$cmd_duration$python$nix_shell";
           directory = {
             truncate_to_repo = false;
             read_only = " ro";
-            style = "#57C7FF";
-            # style = "bold italic bright-blue";
+            home_symbol = homeIcon;
+            style = "bg:#e0e0e0 fg:#000000 bold";
+            read_only_style = "bg:#e0e0e0 fg:#D71921 bold";
+            format = "[${leftCap}](fg:#e0e0e0)[ $path]($style)[$read_only]($read_only_style)[ ]($style)[${rightCap}](fg:#e0e0e0) ";
           };
           /*
-               username = {
+            username = {
               style_user = "green bold";
               style_root = "red bold";
               format = "[$user]($style)";
@@ -24,6 +32,7 @@
             };
           */
           character = {
+            disabled = true;
             success_symbol = "[❯](#FF6AC1)";
             error_symbol = "[❯](#FF5C57)";
             vimcmd_symbol = "[❮](bright-green)";
@@ -34,14 +43,14 @@
             style = "242";
           };
           git_status = {
-            format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style)";
+            format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](red) ($ahead_behind$stashed)]($style)";
             style = "cyan";
-            conflicted = "​";
-            untracked = "​";
-            modified = "​";
-            staged = "​";
-            renamed = "​";
-            deleted = "​";
+            conflicted = "";
+            untracked = "";
+            modified = "";
+            staged = "";
+            renamed = "";
+            deleted = "";
             stashed = "≡";
           };
           git_state = {
