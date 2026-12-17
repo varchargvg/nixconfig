@@ -1,28 +1,15 @@
 {
-  host,
   inputs,
   config,
-  lib,
   pkgs,
   ...
 }:
-let
-  inherit (import ../../../hosts/${host}/variables.nix) bar;
-in
 {
   imports = [
     ../../themes/nothing # Nothing-style GTK and QT theme
-    ./programs/${bar}
-  ]
-  ++ lib.optionals (bar != "illogical-impulse") [
-    ./variables.nix
-    ./programs/wlogout
-    ./programs/rofi
-    ./programs/hypridle
-    ./programs/hyprlock
+    ./programs/illogical-impulse
   ];
 
-  # Dependencies
   environment.systemPackages = with pkgs; [
     hyprshutdown
     hyprsunset
@@ -57,7 +44,6 @@ in
     package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
     portalPackage =
       inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
-    # withUWSM = true;
   };
 
   home-manager.sharedModules = [
@@ -77,23 +63,6 @@ in
           "org.freedesktop.impl.portal.OpenURI" = "gtk";
           "org.freedesktop.impl.portal.FileChooser" = "gtk";
           "org.freedesktop.impl.portal.Print" = "gtk";
-        };
-      };
-
-      # Wallpaper daemon (not needed on illogical-impulse)
-      services.awww.enable = bar != "illogical-impulse";
-
-      # Legacy Lua config & icons (not used by illogical-impulse)
-      xdg.configFile = lib.optionalAttrs (bar != "illogical-impulse") {
-        "hypr/hyprland.lua".source = ./lua/hyprland.lua;
-        "hypr/monitors.lua".source = ./lua/monitors.lua;
-        "hypr/settings.lua".source = ./lua/settings.lua;
-        "hypr/animations.lua".source = ./lua/animations.lua;
-        "hypr/binds.lua".source = ./lua/binds.lua;
-        "hypr/rules.lua".source = ./lua/rules.lua;
-        "hypr/icons" = {
-          source = ./icons;
-          recursive = true;
         };
       };
     })

@@ -1,42 +1,23 @@
 {
-  inputs,
-  host,
-  pkgs,
-  ...
+ pkgs,
+ ...
 }:
-let
-  inherit (import ../../../../hosts/${host}/variables.nix) terminal;
-in
 {
-  environment.systemPackages = with pkgs; [
-    gcc # to compile treesitter parsers
-    nodejs
-    nil
-    nixfmt-tree
-    ripgrep
-  ]; # Dependencies
-  home-manager.sharedModules = [
-    (_: {
-      programs.neovim.enable = true;
-      xdg.configFile."nvim".source = inputs.neovim;
-      xdg.desktopEntries = {
-        "nvim" = {
-          name = "Neovim wrapper";
-          genericName = "Text Editor";
-          comment = "Edit text files";
-          exec = "${pkgs.${terminal}}/bin/${terminal} --class \"nvim-wrapper\" -e nvim %F";
-          icon = "nvim";
-          mimeType = [
-            "text/plain"
-            "text/x-makefile"
-          ];
-          categories = [
-            "Development"
-            "TextEditor"
-          ];
-          terminal = false; # Important: set to false since we're calling kitty directly
-        };
-      };
-    })
-  ];
+ home-manager.sharedModules = [
+   (_: {
+     home.packages = with pkgs; [
+       git
+       ripgrep
+       fd
+       lazygit
+       neovim
+       (pkgs.writeShellScriptBin "lazyvim" "NVIM_APPNAME=nvim-dev exec ${pkgs.neovim}/bin/nvim \"$@\"")
+     ];
+
+     xdg.configFile."nvim-dev" = {
+       source = ../../../../modules/nvim-dev;
+       recursive = true;
+     };
+   })
+ ];
 }

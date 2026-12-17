@@ -1,6 +1,0 @@
-require("monitors")
-require("variables")
-require("settings")
-require("animations")
-require("binds")
-require("rules")
