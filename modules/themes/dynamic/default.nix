@@ -3,6 +3,10 @@
   home-manager.sharedModules = [
     (_: {
       gtk = {
+        font = {
+          name = "Maple Mono NF";
+          size = 11;
+        };
         enable = true;
         gtk2.force = true;
         theme = {
