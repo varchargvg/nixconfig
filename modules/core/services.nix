@@ -7,6 +7,8 @@
     devmon.enable = true; # For Mounting USB & More
     gvfs.enable = true; # For Mounting USB & More
     udisks2.enable = true; # For Mounting USB & More
+    upower.enable = true; # Battery & power monitoring (for Quickshell bar)
+# For Mounting USB & More
 
     # Userspace CPU Scheduler for Improved Latency for Gaming (Hardware Specific)
     # services.scx = {
