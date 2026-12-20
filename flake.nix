@@ -34,6 +34,15 @@
      url = "github:catppuccin/thunderbird";
      flake = false;
    };
+
+   # my personal repo
+   nmcli-hotspot = {
+     url = "github:varchargvg/nmcli-hotspot";
+     inputs.nixpkgs.follows = "nixpkgs";
+   };
+
+
+
    zen-browser = {
      url = "github:0xc000022070/zen-browser-flake";
      inputs = {

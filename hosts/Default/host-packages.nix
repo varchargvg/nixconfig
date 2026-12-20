@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs,inputs, ... }:
 
 let
   sioyek-pptx = pkgs.writeShellApplication {
@@ -50,8 +50,8 @@ in
     sioyek
     sioyek-pptx
     sioyek-pptx-desktop
-
-    
+    # virtual hotspot setup 
+    inputs.nmcli-hotspot.packages.${pkgs.stdenv.hostPlatform.system}.default
     neovim
     tree-sitter
     gcc

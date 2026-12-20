@@ -570,6 +570,26 @@
         "type": "github"
       }
     },
+    "nmcli-hotspot": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797401063,
+        "narHash": "sha256-wc08uayR7V30o1d6yMlu6vKs/GVtV3hUvUL2uNyVRTc=",
+        "owner": "varchargvg",
+        "repo": "nmcli-hotspot",
+        "rev": "0c78ce06c6179b84dbe12524a9c8917e97289220",
+        "type": "github"
+      },
+      "original": {
+        "owner": "varchargvg",
+        "repo": "nmcli-hotspot",
+        "type": "github"
+      }
+    },
     "nur": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -646,6 +666,7 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-stable": "nixpkgs-stable",
+        "nmcli-hotspot": "nmcli-hotspot",
         "spicetify-nix": "spicetify-nix",
         "thunderbird-catppuccin": "thunderbird-catppuccin",
         "zen-browser": "zen-browser"
