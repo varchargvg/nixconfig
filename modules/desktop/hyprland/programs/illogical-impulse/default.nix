@@ -68,7 +68,12 @@
         };
 
         programs.kitty = {
-          settings = {
+          enable = true;
+          font = {
+            name = lib.mkForce "JetBrains Mono Nerd Font";
+            size = lib.mkForce 11.0;
+          };
+          settings = lib.mkForce {
             # True black grayscale palette
             background = "#000000";
             foreground = "#e6e6e6";
@@ -97,13 +102,7 @@
             active_tab_background = "#ffffff";
             inactive_tab_foreground = "#808080";
             inactive_tab_background = "#0d0d0d";
-          };
-          enable = true;
-          font = {
-            name = lib.mkForce "JetBrains Mono Nerd Font";
-            size = lib.mkForce 11.0;
-          };
-          settings = lib.mkForce {
+
             cursor_shape = "beam";
             cursor_trail = 1;
             window_margin_width = 21.75;
