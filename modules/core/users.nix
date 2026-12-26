@@ -9,7 +9,7 @@ let
     username
     editor
     terminal
-    browser
+
     shell
     ;
 in
@@ -38,7 +38,7 @@ in
               "code"
             else
               "nano";
-          BROWSER = "${browser}";
+          # BROWSER = "${browser}";
           TERMINAL = "${terminal}";
         };
       };

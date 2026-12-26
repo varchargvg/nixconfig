@@ -26,6 +26,12 @@
         configurationLimit = 2;
         gfxmodeEfi = "2715x1527"; # for 4k: 3840x2160
         gfxmodeBios = "2715x1527"; # for 4k: 3840x2160
+        splashImage = null;
+        backgroundColor = "#000000";
+        extraConfig = ''
+set color_normal=light-gray/black
+set color_highlight=white/dark-gray
+'';
       };
     };
     # Appimage Support

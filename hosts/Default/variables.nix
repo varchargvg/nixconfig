@@ -8,14 +8,14 @@
   bar = "illogical-impulse"; # waybar, noctalia, wayle
   waybarTheme = "minimal"; # stylish, minimal
   sddmTheme = "jake_the_dog"; # astronaut, black_hole, purple_leaves, jake_the_dog, hyprland_kath
-  defaultWallpaper = "nothing.png"; # Change with SUPER + SHIFT + W (Hyprland)
-  hyprlockWallpaper = "nothing-lock.png";
+  defaultWallpaper = "<new-wallpaper.png>"; # Change with SUPER + SHIFT + W (Hyprland)
+  hyprlockWallpaper = "<new-wallpaper.png>";
 
   # Default Applications
   terminal = "kitty"; # kitty, alacritty, wezterm
   editor = "neovim"; # neovim, vscode, helix
-  browser = "zen-beta"; # zen-beta, firefox, floorp
-  fileManager = "thunar"; # yazi, lf, thunar
+ # browser = "zen-beta"; # zen-beta, firefox, floorp
+  fileManager = "lf"; # yazi, lf, thunar
   shell = "zsh"; # bash, zsh
   games = false; # Enable/Disable gaming module
 

@@ -1,9 +1,10 @@
-{ lib, pkgs, ... }:
+{ lib, pkgs, inputs, ... }:
 let
   vars = import ./variables.nix;
 in
 {
   imports = [
+    ../../modules/hardware/audio/zenbook-cs35l41.nix
     ./hardware-configuration.nix
     ./host-packages.nix
 
@@ -36,7 +37,7 @@ in
     # ../../modules/hardware/drives # My personal drives
     ../../modules/hardware/video/${vars.videoDriver}.nix
     ../../modules/desktop/${vars.desktop}
-    ../../modules/programs/browser/${vars.browser}
+
     ../../modules/programs/terminal/${vars.terminal}
     ../../modules/programs/editor/${vars.editor}
     ../../modules/programs/file-manager/${vars.fileManager}
@@ -57,8 +58,11 @@ in
   ]
   ++ lib.optional (vars.games == true) ../../modules/core/games.nix;
   nixpkgs.config.allowUnfree = true;
-  # Enable VMware Virtualization Services
-  virtualisation.vmware.host.enable = true;
+  
+
+
+
+
   # Enable Podman as the container backend
   virtualisation.podman = {
     enable = true;
@@ -72,10 +76,14 @@ in
     xorg.xhost
   ];
 
+  
 
 
 # Force the kernel to explicitly load the netfilter compatibility module
   boot.kernelModules = [ "ip_tables" "br_netfilter" ];
+  
+
+  nixpkgs.overlays = [ inputs.helium-flake.overlays.default ];
 
  
 
@@ -85,11 +93,11 @@ in
     openFirewall = true; # Automatically punches port 53317 (TCP/UDP) through the NixOS firewall
   };
 
-  users.users.varun.extraGroups = ["adbusers"];
+  users.users.varun.extraGroups = ["adbusers" "video" "render"];
 
 
 
-
+  
 
   
   networking.nftables.enable = true;

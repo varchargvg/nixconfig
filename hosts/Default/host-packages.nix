@@ -86,8 +86,8 @@ in
     
     feh
     chromium
-    yazi
-
+    discord
+    obsidian
     # ludusavi
     # godot
     # proton-vpn
