@@ -67,6 +67,31 @@
           QT_STYLE_OVERRIDE = lib.mkForce "";
         };
 
+        programs.fish = {
+          enable = true;
+          interactiveShellInit = ''
+            set fish_greeting
+
+            function starship_transient_prompt_func
+              starship module character
+            end
+            if test "$TERM" != "linux"
+              starship init fish | source
+              enable_transience
+            end
+          '';
+          functions = {
+            setwall = ''
+              if not pgrep -x awww-daemon >/dev/null
+                awww-daemon & disown
+                sleep 0.5
+              end
+              set -l wall (realpath $argv[1])
+              awww img "$wall" --transition-type grow
+            '';
+          };
+        };
+
         programs.kitty = {
           enable = true;
           font = {
