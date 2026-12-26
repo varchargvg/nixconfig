@@ -26,7 +26,6 @@ in
             margin-bottom = 0;
 
             modules-left = [
-              "custom/sidebar-left"
               "hyprland/workspaces"
             ];
             
@@ -36,61 +35,45 @@ in
             ];
             
             modules-right = [
-              "custom/sidebar-right"
               "cpu"
               "memory"
               "backlight"
               "pulseaudio"
-              "pulseaudio#microphone"
               "network"
               "bluetooth"
               "tray"
               "battery"
-              "custom/power"
             ];
 
-            "custom/sidebar-left" = { format = "<span font_family='lucide' rise='-2pt'></span>"; tooltip = false; on-click = "qs -c ii ipc call sidebarLeft toggle"; };
-            "custom/sidebar-right" = { format = "<span font_family='lucide' rise='-2pt'></span>"; tooltip = false; on-click = "qs -c ii ipc call sidebarRight toggle"; };
             "custom/notification" = {
               tooltip = false;
               format = "{icon}";
               format-icons = {
-                notification = "<span font_family='lucide' rise='-2pt'></span><span foreground='red'><sup></sup></span>";
-                none = "<span font_family='lucide' rise='-2pt'></span>";
-                dnd-notification = "<span font_family='lucide' rise='-2pt'></span><span foreground='red'><sup></sup></span>";
-                dnd-none = "<span font_family='lucide' rise='-2pt'></span>";
-                inhibited-notification = "<span font_family='lucide' rise='-2pt'></span><span foreground='red'><sup></sup></span>";
-                inhibited-none = "<span font_family='lucide' rise='-2pt'></span>";
-                dnd-inhibited-notification = "<span font_family='lucide' rise='-2pt'></span><span foreground='red'><sup></sup></span>";
-                dnd-inhibited-none = "<span font_family='lucide' rise='-2pt'></span>";
+                notification = "<span foreground='red'><sup></sup></span>";
+                none = "";
+                dnd-notification = "<span foreground='red'><sup></sup></span>";
+                dnd-none = "";
+                inhibited-notification = "<span foreground='red'><sup></sup></span>";
+                inhibited-none = "";
+                dnd-inhibited-notification = "<span foreground='red'><sup></sup></span>";
+                dnd-inhibited-none = "";
               };
               return-type = "json";
               exec-if = "which swaync-client";
               exec = "swaync-client -swb";
-              on-click = "swaync-client -t -sw";
-              on-click-right = "swaync-client -d -sw";
               escape = true;
             };
 
             "custom/colour-temperature" = {
-              return-type = "json";
-              format = "{icon} {text}K";
-              format-icons = { day = "<span font_family='lucide' rise='-2pt'></span>"; night = "<span font_family='lucide' rise='-2pt'></span>"; };
-              exec = "${pkgs.writeShellScript "waybar-temp" ''
-                wl-gammarelay-rs watch {t} | while read -r t; do
-                  if [ "$t" -ge 5500 ]; then a=day; else a=night; fi
-                  printf '{"text":"%s","alt":"%s"}\n' "$t" "$a"
-                done
-              ''}";
-              on-scroll-up = "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n +100";
-              on-scroll-down = "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n -100";
+              format = "{icon} {}K";
+              format-icons = "󰌵"; 
+              exec = "wl-gammarelay-rs watch {t}";
             };
 
             "custom/gpuinfo" = {
               exec = "${gpuinfo}/bin/gpuinfo --tired";
               return-type = "json";
               format = "{text}";
-              on-click = "${gpuinfo}/bin/gpuinfo --toggle";
               interval = 5;
               tooltip = true;
               max-length = 80;
@@ -139,7 +122,6 @@ in
 
             "hyprland/language" = {
               format = "{short}";
-              on-click = "${keyboardswitch}/bin/keyboardswitch";
             };
 
             "hyprland/workspaces" = {
@@ -166,8 +148,8 @@ in
             "idle_inhibitor" = {
               format = "{icon}";
               format-icons = {
-                activated = "<span font_family='lucide' rise='-2pt'></span>";
-                deactivated = "<span font_family='lucide' rise='-2pt'></span>";
+                activated = "󰅶";
+                deactivated = "󰾪";
               };
             };
 
@@ -178,8 +160,6 @@ in
               calendar = {
                 mode = "month";
                 mode-mon-col = 3;
-                on-scroll = 1;
-                on-click-right = "mode";
                 format = {
                   months = "<span color='#ffffff'><b>{}</b></span>";
                   weekdays = "<span color='#cccccc'><b>{}</b></span>";
@@ -187,77 +167,70 @@ in
                 };
               };
               actions = {
-                on-click-right = "mode";
-                on-click-forward = "tz_up";
-                on-click-backward = "tz_down";
-                on-scroll-up = "shift_up";
-                on-scroll-down = "shift_down";
               };
             };
 
             "cpu" = {
-              states = { critical = 85; };
-              format-critical = "<span font_family='lucide' rise='-2pt'></span> {usage}%";
               interval = 5;
-              format = "<span font_family='lucide' rise='-2pt'></span> {usage}%";
+              format = "󰘚 {usage}%";
             };
 
             "memory" = {
-              states = { critical = 85; };
-              format-critical = "<span font_family='lucide' rise='-2pt'></span> {percentage}%";
               interval = 15;
-              format = "<span font_family='lucide' rise='-2pt'></span> {percentage}%";
-              tooltip-format = "<span font_family='lucide' rise='-2pt'></span> {used:.1f}GB / {total:.1f}GB";
+              format = "󰍛 {percentage}%";
+              tooltip-format = "󰍛 {used:.1f}GB / {total:.1f}GB";
             };
 
             "backlight" = {
               format = "{icon} {percent}%";
-              format-icons = [ "<span font_family='lucide' rise='-2pt'></span>" "<span font_family='lucide' rise='-2pt'></span>" "<span font_family='lucide' rise='-2pt'></span>" ];
-              on-scroll-up = "${pkgs.brightnessctl}/bin/brightnessctl set 2%+";
-              on-scroll-down = "${pkgs.brightnessctl}/bin/brightnessctl set 2%-";
+              format-icons = [
+                "󰃞"
+                "󰃟"
+                "󰃠"
+              ];
             };
 
             "network" = {
-              format-wifi = "{icon}";
-              format-icons = [ "<span font_family='lucide' rise='-2pt'></span>" "<span font_family='lucide' rise='-2pt'></span>" "<span font_family='lucide' rise='-2pt'></span>" "<span font_family='lucide' rise='-2pt'></span>" ];
-              format-ethernet = "<span font_family='lucide' rise='-2pt'></span> Wired";
-              format-linked = "<span font_family='lucide' rise='-2pt'></span> Secure";
-              format-disconnected = "<span font_family='lucide' rise='-2pt'></span> Off";
-              format-alt = "<span font_family='lucide' rise='-2pt'></span> {signalStrength}%";
-              tooltip-format = "<span font_family='lucide' rise='-2pt'></span> {ipaddr} <span font_family='lucide' rise='-2pt'></span> {bandwidthUpBytes} <span font_family='lucide' rise='-2pt'></span> {bandwidthDownBytes}";
+              format-wifi = "󰤨 ";
+              format-ethernet = "󱘖 Wired";
+              format-linked = "󰤪 Secure";
+              format-disconnected = "󰤮 Off";
+              format-alt = "󰤨 {signalStrength}%";
+              tooltip-format = "󱘖 {ipaddr}  {bandwidthUpBytes}  {bandwidthDownBytes}";
             };
 
             "bluetooth" = {
-              format = "<span font_family='lucide' rise='-2pt'></span>";
-              format-connected = "<span font_family='lucide' rise='-2pt'></span> {num_connections}";
-              format-disabled = "<span font_family='lucide' rise='-2pt'></span>";
-              tooltip-format = "<span font_family='lucide' rise='-2pt'></span> {device_alias}";
-              tooltip-format-connected = "<span font_family='lucide' rise='-2pt'></span> {device_enumerate}";
-              on-click = "sh -c 'pkill -x bluetui || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=700 -o initial_window_height=500 --class=bluetui -e bluetui'";
+              format = "󰂯";
+              format-connected = "󰂱 {num_connections}";
+              format-disabled = "󰂲";
+              tooltip-format = "󰂯 {device_alias}";
+              tooltip-format-connected = "󰂱 {device_enumerate}";
             };
 
             "pulseaudio" = {
               format = "{icon} {volume}%";
-              format-muted = "<span font_family='lucide' rise='-2pt'></span>";
-              on-click = "sh -c 'pkill -x wiremix || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=800 -o initial_window_height=500 --class=wiremix -e wiremix'";
+              format-muted = "󰖁 ";
               tooltip-format = "{icon} {desc} // {volume}%";
               scroll-step = 4;
               format-icons = {
-                headphone = "<span font_family='lucide' rise='-2pt'></span>";
-                hands-free = "<span font_family='lucide' rise='-2pt'></span>";
-                headset = "<span font_family='lucide' rise='-2pt'></span>";
-                phone = "<span font_family='lucide' rise='-2pt'></span>";
-                portable = "<span font_family='lucide' rise='-2pt'></span>";
-                car = "<span font_family='lucide' rise='-2pt'></span>";
-                default = [ "<span font_family='lucide' rise='-2pt'></span>" "<span font_family='lucide' rise='-2pt'></span>" "<span font_family='lucide' rise='-2pt'></span>" ];
+                headphone = "󰋋";
+                hands-free = "󰋎";
+                headset = "󰋋";
+                phone = "󰏲";
+                portable = "󰏲";
+                car = "󰄋";
+                default = [
+                  "󰕿"
+                  "󰖀"
+                  "󰕾"
+                ];
               };
             };
 
             "pulseaudio#microphone" = {
               format = "{format_source}";
-              format-source = "<span font_family='lucide' rise='-2pt'></span> {volume}%";
-              format-source-muted = "<span font_family='lucide' rise='-2pt'></span>";
-              on-click = "sh -c 'pkill -x wiremix || kitty --start-as=normal -o remember_window_size=no -o initial_window_width=800 -o initial_window_height=500 --class=wiremix -e wiremix'";
+              format-source = "󰍬 {volume}%";
+              format-source-muted = "󰍭";
               tooltip-format = "{format_source} {source_desc} // {source_volume}%";
               scroll-step = 5;
             };
@@ -268,22 +241,32 @@ in
             };
 
             "battery" = {
-              format-critical = "<span font_family='lucide' rise='-2pt'></span> {capacity}%";
               states = {
                 good = 95;
                 warning = 30;
                 critical = 20;
               };
               format = "{icon} {capacity}%";
-              format-charging = "<span font_family='lucide' rise='-2pt'></span> {capacity}%";
-              format-plugged = "<span font_family='lucide' rise='-2pt'></span> {capacity}%";
+              format-charging = "󰂄 {capacity}%";
+              format-plugged = "󰂄 {capacity}%";
               format-alt = "{time} {icon}";
-              format-icons = [ "<span font_family='lucide' rise='-2pt'></span>" "<span font_family='lucide' rise='-2pt'></span>" "<span font_family='lucide' rise='-2pt'></span>" "<span font_family='lucide' rise='-2pt'></span>" ];
+              format-icons = [
+                "󰂎"
+                "󰁺"
+                "󰁻"
+                "󰁼"
+                "󰁽"
+                "󰁾"
+                "󰁿"
+                "󰂀"
+                "󰂁"
+                "󰂂"
+                "󰁹"
+              ];
             };
 
             "custom/power" = {
-              format = "<span font_family='lucide' rise='-2pt'></span>";
-              on-click = "qs -c ii ipc call session toggle";
+              format = "󰐥";
               interval = 86400; 
               tooltip = false;
             };
