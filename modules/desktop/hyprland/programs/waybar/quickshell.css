@@ -176,3 +176,6 @@ window#waybar { background-color: #000000; }
 #workspaces { padding: 0; }
 #workspaces button { padding: 0 4px; margin: 0 1px; min-width: 10px; }
 #workspaces button.active { padding: 0 8px; min-width: 14px; }
+* { font-family: "Maple Mono NF"; font-size: 13px; }
+#workspaces button { color: #9e9e9e; }
+#workspaces button.active { color: #000000; background-color: #f2f2f2; }
