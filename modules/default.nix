@@ -37,16 +37,10 @@ in
     ./programs/cli/tmux
     ./programs/cli/direnv
     ./programs/cli/lazygit
-    ./programs/cli/cava
     ./programs/cli/btop
     ./programs/media/discord
-    ./programs/media/spicetify
-    # ./programs/media/youtube-music
-    # ./programs/media/thunderbird
-    # ./programs/media/obs-studio
     ./programs/media/mpv
     ./programs/misc/tlp
-    ./programs/misc/lact # GPU fan, clock and power configuration
   ]
   ++ lib.optional (vars.games == true) ./core/games.nix;
 }
