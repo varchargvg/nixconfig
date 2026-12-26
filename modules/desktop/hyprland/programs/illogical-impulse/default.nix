@@ -68,7 +68,7 @@
         };
 
         programs.fish = {
-          enable = true;
+          enable = lib.mkForce true;
           interactiveShellInit = ''
             set fish_greeting
 
