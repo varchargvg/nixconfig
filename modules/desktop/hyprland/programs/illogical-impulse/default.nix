@@ -96,8 +96,6 @@
             "ctrl+kp_0" = "change_font_size all 0";
           };
           extraConfig = ''
-            include ~/.local/state/quickshell/user/generated/terminal/kitty-theme.conf
-            include ~/.config/kitty/themes/matugen.conf
           '';
         };
 

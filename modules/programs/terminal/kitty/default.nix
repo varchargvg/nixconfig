@@ -9,6 +9,35 @@
           name = "monospace";
         };
         settings = {
+          # True black palette
+          background = "#000000";
+          foreground = "#e6e6e6";
+          cursor = "#ffffff";
+          cursor_text_color = "#000000";
+          selection_background = "#ffffff";
+          selection_foreground = "#000000";
+          url_color = "#8ab4f8";
+          color0 = "#000000";
+          color8 = "#666666";
+          color1 = "#ff5f56";
+          color9 = "#ff7b72";
+          color2 = "#27c93f";
+          color10 = "#56d364";
+          color3 = "#ffbd2e";
+          color11 = "#e3b341";
+          color4 = "#58a6ff";
+          color12 = "#79c0ff";
+          color5 = "#bc8cff";
+          color13 = "#d2a8ff";
+          color6 = "#39c5cf";
+          color14 = "#56d4dd";
+          color7 = "#d0d0d0";
+          color15 = "#ffffff";
+          active_tab_foreground = "#000000";
+          active_tab_background = "#ffffff";
+          inactive_tab_foreground = "#a0a0a0";
+          inactive_tab_background = "#0a0a0a";
+
           # shell = "${getExe pkgs.tmux}";
           # cursor_trail = 3; # Fancy cursor movements (especially in nixvim)
           # cursor_trail_decay = "0.08 0.3"; # Animation speed
