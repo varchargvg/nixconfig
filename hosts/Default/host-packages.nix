@@ -86,6 +86,8 @@ in
     
     feh
     chromium
+    bluetui
+    wiremix
     wofi
     helium
     discord
