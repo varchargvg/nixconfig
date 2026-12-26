@@ -16,7 +16,6 @@
 
       # Icon Fonts
       material-symbols
-      (callPackage ./lucide.nix { })
     ];
     fontconfig = {
       enable = true;

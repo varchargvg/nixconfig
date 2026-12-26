@@ -44,7 +44,7 @@ in
     ../../modules/programs/media/mpv
     ../../modules/programs/misc/tlp
   ]
-  ++ lib.optional (vars.games == true) ../../modules/core/games.nix;
+  ;
   nixpkgs.config.allowUnfree = true;
   
 
