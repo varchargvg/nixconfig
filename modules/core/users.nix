@@ -9,7 +9,7 @@ let
     username
     editor
     terminal
-    browser
+
     shell
     ;
 in
@@ -32,13 +32,13 @@ in
         stateVersion = "26.05"; # Do not change!
         sessionVariables = {
           EDITOR =
-            if (editor == "nixvim" || editor == "neovim" || editor == "nvchad") then
+            if (editor == "neovim") then
               "nvim"
             else if editor == "vscode" then
               "code"
             else
               "nano";
-          BROWSER = "${browser}";
+          # BROWSER = "${browser}";
           TERMINAL = "${terminal}";
         };
       };

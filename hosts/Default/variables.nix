@@ -5,17 +5,17 @@
   desktop = "hyprland"; # hyprland, i3, gnome, plasma6
 
   # Theme & Appearance
-  bar = "quickshell"; # waybar, noctalia, wayle
+  bar = "illogical-impulse"; # waybar, noctalia, wayle
   waybarTheme = "minimal"; # stylish, minimal
-  sddmTheme = "jake_the_dog"; # astronaut, black_hole, purple_leaves, jake_the_dog, hyprland_kath
-  defaultWallpaper = "nothing.png"; # Change with SUPER + SHIFT + W (Hyprland)
-  hyprlockWallpaper = "nothing-lock.png";
+  sddmTheme = "waveform"; # astronaut, black_hole, purple_leaves, jake_the_dog, waveform, hyprland_kath
+  defaultWallpaper = "<new-wallpaper.png>"; # Change with SUPER + SHIFT + W (Hyprland)
+  hyprlockWallpaper = "<new-wallpaper.png>";
 
   # Default Applications
   terminal = "kitty"; # kitty, alacritty, wezterm
-  editor = "nixvim"; # nixvim, vscode, helix, doom-emacs, nvchad, neovim
-  browser = "zen-beta"; # zen-beta, firefox, floorp
-  fileManager = "thunar"; # yazi, lf, thunar
+  editor = "neovim"; # neovim, vscode, helix
+ # browser = "zen-beta"; # zen-beta, firefox, floorp
+  fileManager = "lf"; # yazi, lf, thunar
   shell = "zsh"; # bash, zsh
   games = false; # Enable/Disable gaming module
 
@@ -24,7 +24,7 @@
   videoDriver = "intel"; # nvidia, amdgpu, intel
   nvidiaChannel = "legacy_580"; # stable, latest, beta, legacy_xxx
   bluetoothSupport = true; # Whether your motherboard supports bluetooth
-  batterySupport = false; # Whether device has a battery (laptop)
+  batterySupport = true; # Whether device has a battery (laptop)
 
   # Localization
   timezone = "Asia/Kolkata";

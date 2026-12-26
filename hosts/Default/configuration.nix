@@ -1,9 +1,10 @@
-{ lib, pkgs, ... }:
+{ lib, pkgs, inputs, ... }:
 let
   vars = import ./variables.nix;
 in
 {
   imports = [
+    ../../modules/hardware/audio/zenbook-cs35l41.nix
     ./hardware-configuration.nix
     ./host-packages.nix
 
@@ -26,17 +27,11 @@ in
     ../../modules/core/system.nix
     ../../modules/core/users.nix
     ../../modules/core/hotspot.nix
-    # ../../modules/core/syncthing.nix
-    # ../../modules/core/jellyfin.nix
-    # ../../modules/core/dlna.nix
-    # ../../modules/core/flatpak.nix
-    # ../../modules/core/virtualisation.nix
 
     # Optional
-    # ../../modules/hardware/drives # My personal drives
     ../../modules/hardware/video/${vars.videoDriver}.nix
     ../../modules/desktop/${vars.desktop}
-    ../../modules/programs/browser/${vars.browser}
+
     ../../modules/programs/terminal/${vars.terminal}
     ../../modules/programs/editor/${vars.editor}
     ../../modules/programs/file-manager/${vars.fileManager}
@@ -44,21 +39,18 @@ in
     ../../modules/programs/cli/direnv
     ../../modules/programs/cli/lazygit
     ../../modules/programs/cli/btop
-    # ../../modules/programs/cli/cava
      ../../modules/programs/cli/fastfetch
      ../../modules/programs/media/discord
-    # ../../modules/programs/media/spicetify
-    # ../../modules/programs/media/youtube-music
-    # ../../modules/programs/media/thunderbird
-    # ../../modules/programs/media/obs-studio
     ../../modules/programs/media/mpv
     ../../modules/programs/misc/tlp
-    # ../../modules/programs/misc/lact # GPU fan, clock and power configuration
   ]
-  ++ lib.optional (vars.games == true) ../../modules/core/games.nix;
+  ;
   nixpkgs.config.allowUnfree = true;
-  # Enable VMware Virtualization Services
-  virtualisation.vmware.host.enable = true;
+  
+
+
+
+
   # Enable Podman as the container backend
   virtualisation.podman = {
     enable = true;
@@ -72,10 +64,14 @@ in
     xorg.xhost
   ];
 
+  
 
 
 # Force the kernel to explicitly load the netfilter compatibility module
   boot.kernelModules = [ "ip_tables" "br_netfilter" ];
+  
+
+  nixpkgs.overlays = [ inputs.helium-flake.overlays.default ];
 
  
 
@@ -85,11 +81,11 @@ in
     openFirewall = true; # Automatically punches port 53317 (TCP/UDP) through the NixOS firewall
   };
 
-  users.users.varun.extraGroups = ["adbusers"];
+  users.users.varun.extraGroups = ["adbusers" "video" "render"];
 
 
 
-
+  
 
   
   networking.nftables.enable = true;

@@ -1,0 +1,7 @@
+[SddmGreeterTheme]
+Name=Waveform
+Description=Password drawn as a digital signal
+MainScript=Main.qml
+Type=sddm-theme
+Theme-Id=waveform
+QtVersion=6

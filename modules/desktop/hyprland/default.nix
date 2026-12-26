@@ -1,30 +1,17 @@
 {
-  host,
   inputs,
   config,
-  lib,
   pkgs,
   ...
 }:
-let
-  inherit (lib) optional;
-  inherit (import ../../../hosts/${host}/variables.nix) bar;
-in
 {
   imports = [
-    ../../themes/nothing # Nothing-style GTK and QT theme
-    ./variables.nix
-    ./programs/${bar}
-    ./programs/wlogout
-    ./programs/rofi
-    ./programs/hypridle
-    ./programs/hyprlock
-  ]
-  ++ optional (
-    bar == "waybar" || bar == "quickshell"
-  ) ./programs/swaync;
+    ../../themes/dynamic # Base GTK/cursor defaults for dynamic theming
+    ./programs/illogical-impulse
+    ./dotfiles
+    ./programs/waybar
+  ];
 
-  # Dependencies
   environment.systemPackages = with pkgs; [
     hyprshutdown
     hyprsunset
@@ -59,7 +46,6 @@ in
     package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
     portalPackage =
       inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
-    # withUWSM = true;
   };
 
   home-manager.sharedModules = [
@@ -79,24 +65,6 @@ in
           "org.freedesktop.impl.portal.OpenURI" = "gtk";
           "org.freedesktop.impl.portal.FileChooser" = "gtk";
           "org.freedesktop.impl.portal.Print" = "gtk";
-        };
-      };
-
-      # Set wallpaper
-      services.awww.enable = true;
-
-      # Hyprland config
-      xdg.configFile = {
-        "hypr/hyprland.lua".source = ./lua/hyprland.lua;
-        "hypr/monitors.lua".source = ./lua/monitors.lua;
-        "hypr/settings.lua".source = ./lua/settings.lua;
-        "hypr/animations.lua".source = ./lua/animations.lua;
-        "hypr/binds.lua".source = ./lua/binds.lua;
-        "hypr/rules.lua".source = ./lua/rules.lua;
-
-        "hypr/icons" = {
-          source = ./icons;
-          recursive = true;
         };
       };
     })

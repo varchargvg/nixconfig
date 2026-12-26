@@ -165,7 +165,6 @@ Failed to set property Temperature on interface rs.wl.gammarelay: The name is no
             tp = "${pkgs.trash-cli}/bin/trash-put";
             tpr = "${pkgs.trash-cli}/bin/trash-restore";
             grep = "grep --color=always";
-            pokemon = "pokego --random 1-8 --no-title";
             normal = "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 6500";
             warm = "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 5000";
             # Nixos

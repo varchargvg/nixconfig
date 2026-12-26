@@ -6,10 +6,13 @@
       # Nerd Fonts
       maple-mono.NF
       pkgs.nerd-fonts.jetbrains-mono
+      nerd-fonts.ubuntu
+      nerd-fonts.symbols-only
 
       # Normal Fonts
       noto-fonts
       noto-fonts-color-emoji
+      rubik
 
       # Icon Fonts
       material-symbols
@@ -18,19 +21,9 @@
       enable = true;
       antialias = true;
       defaultFonts = {
-        monospace = [
-
-          "Maple Mono NF"
-
-        ];
-        sansSerif = [
-          "Noto Sans"
-          "DejaVu Sans" # Default
-        ];
-        serif = [
-          "Noto Serif"
-          "DejaVu Serif" # Default
-        ];
+        monospace = [ "Maple Mono NF" "Symbols Nerd Font" ];
+        sansSerif = [ "Maple Mono NF" "Symbols Nerd Font" ];
+        serif = [ "Maple Mono NF" "Symbols Nerd Font" ];
         emoji = [ "Noto Color Emoji" ];
       };
     };
