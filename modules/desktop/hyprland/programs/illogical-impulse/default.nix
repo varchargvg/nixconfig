@@ -199,6 +199,9 @@
               fi
             done
 
+            # OLED black surfaces in dark mode
+            $DRY_RUN_CMD ${pkgs.gnused}/bin/sed -i '/Appearance\.m3colors\.darkmode = /i\        if (Appearance.m3colors.m3background.hslLightness < 0.5) { for (const k of ["background","surface","surfaceDim","surfaceContainerLowest","surfaceContainerLow","surfaceContainer"]) Appearance.m3colors["m3" + k] = "#000000"; Appearance.m3colors.m3surfaceContainerHigh = "#0a0a0a"; Appearance.m3colors.m3surfaceContainerHighest = "#141414"; }' "$targetPath/quickshell/ii/services/MaterialThemeLoader.qml"
+
             gen_colors="$targetPath/quickshell/ii/scripts/colors/generate_colors_material.py"
             if [ -f "$gen_colors" ]; then
               $DRY_RUN_CMD ${pkgs.gnused}/bin/sed -i "s/primary_paletteKeyColor/primaryPaletteKeyColor/g" "$gen_colors"

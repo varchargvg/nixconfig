@@ -26,8 +26,10 @@ let
       else
         { };
   };
+  waveform = pkgs.callPackage ../../pkgs/sddm-themes/waveform { };
+  useWaveform = sddmTheme == "waveform";
   sddmDependencies = [
-        sddm-astronaut
+        (if useWaveform then waveform else sddm-astronaut)
         pkgs.kdePackages.qtsvg # Sddm Dependency
         pkgs.kdePackages.qtmultimedia # Sddm Dependency
         pkgs.kdePackages.qtvirtualkeyboard # Sddm Dependency
@@ -43,7 +45,7 @@ in
       package = lib.mkForce pkgs.kdePackages.sddm;
       extraPackages = sddmDependencies;
       settings.Theme.CursorTheme = "Bibata-Modern-Classic";
-      theme = "sddm-astronaut-theme";
+      theme = if useWaveform then "waveform" else "sddm-astronaut-theme";
     };
   };
 

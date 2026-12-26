@@ -86,6 +86,8 @@ in
     
     feh
     chromium
+    wofi
+    helium
     discord
     obsidian
     # ludusavi
