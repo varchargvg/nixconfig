@@ -22,8 +22,6 @@
     rustfmt
     clippy
     android-tools
-    wineWow64Packages.stable
-    winetricks
     wl-gammarelay-rs
 
     material-symbols
