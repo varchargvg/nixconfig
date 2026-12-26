@@ -39,6 +39,7 @@
     
     feh
     chromium
+    swaynotificationcenter
     bluetui
     wiremix
     wofi
