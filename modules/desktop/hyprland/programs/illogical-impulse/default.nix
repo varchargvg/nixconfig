@@ -97,6 +97,7 @@
           };
           extraConfig = ''
             include ~/.local/state/quickshell/user/generated/terminal/kitty-theme.conf
+            include ~/.config/kitty/themes/matugen.conf
           '';
         };
 

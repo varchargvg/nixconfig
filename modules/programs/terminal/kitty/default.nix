@@ -9,30 +9,6 @@
           name = "monospace";
         };
         settings = {
-          # Nothing-style colours
-          foreground = "#ffffff";
-          background = "#000000";
-          selection_foreground = "#000000";
-          selection_background = "#ffffff";
-          cursor = "#D71921";
-          cursor_text_color = "#000000";
-          url_color = "#ffffff";
-          color0 = "#000000";
-          color1 = "#D71921";
-          color2 = "#bdbdbd";
-          color3 = "#e0e0e0";
-          color4 = "#9e9e9e";
-          color5 = "#d6d6d6";
-          color6 = "#8a8a8a";
-          color7 = "#e8e8e8";
-          color8 = "#4d4d4d";
-          color9 = "#ff4d55";
-          color10 = "#cfcfcf";
-          color11 = "#f2f2f2";
-          color12 = "#b0b0b0";
-          color13 = "#ececec";
-          color14 = "#9a9a9a";
-          color15 = "#ffffff";
           # shell = "${getExe pkgs.tmux}";
           # cursor_trail = 3; # Fancy cursor movements (especially in nixvim)
           # cursor_trail_decay = "0.08 0.3"; # Animation speed
@@ -54,10 +30,6 @@
           inactive_tab_font_style = "normal";
           tab_bar_style = "powerline";
           tab_powerline_style = "round";
-          active_tab_foreground = "#ffffff";
-          active_tab_background = "#D71921";
-          inactive_tab_foreground = "#cccccc";
-          inactive_tab_background = "#141414";
         };
         # shellIntegration.mode = "no-sudo";
         keybindings = {

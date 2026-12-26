@@ -14,7 +14,10 @@
           ${install} ${./general.lua} "$HOME/.config/hypr/custom/general.lua"
           ${install} ${./wofi-config} "$HOME/.config/wofi/config"
           ${install} ${./wofi-style.css} "$HOME/.config/wofi/style.css"
-        '';
+                  if [ -f "$HOME/.config/fish/config.fish" ]; then
+            ${pkgs.gnused}/bin/sed -i '/sequences\.txt/s/^/# /' "$HOME/.config/fish/config.fish"
+fi
+'';
       }
     )
   ];
