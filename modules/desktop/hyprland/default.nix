@@ -8,6 +8,7 @@
   imports = [
     ../../themes/dynamic # Base GTK/cursor defaults for dynamic theming
     ./programs/illogical-impulse
+    ./dotfiles
     ./programs/waybar
   ];
 
