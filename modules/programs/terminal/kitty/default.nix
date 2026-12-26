@@ -37,34 +37,6 @@
           active_tab_background = "#ffffff";
           inactive_tab_foreground = "#808080";
           inactive_tab_background = "#0d0d0d";
-          # True black grayscale palette
-          background = "#000000";
-          foreground = "#e6e6e6";
-          cursor = "#ffffff";
-          cursor_text_color = "#000000";
-          selection_background = "#d4d4d4";
-          selection_foreground = "#000000";
-          url_color = "#bdbdbd";
-          color0 = "#000000";
-          color8 = "#595959";
-          color1 = "#8c8c8c";
-          color9 = "#b3b3b3";
-          color2 = "#a6a6a6";
-          color10 = "#cccccc";
-          color3 = "#bfbfbf";
-          color11 = "#e0e0e0";
-          color4 = "#737373";
-          color12 = "#999999";
-          color5 = "#9e9e9e";
-          color13 = "#c4c4c4";
-          color6 = "#808080";
-          color14 = "#d9d9d9";
-          color7 = "#d4d4d4";
-          color15 = "#ffffff";
-          active_tab_foreground = "#000000";
-          active_tab_background = "#ffffff";
-          inactive_tab_foreground = "#808080";
-          inactive_tab_background = "#0d0d0d";
 
           # shell = "${getExe pkgs.tmux}";
           # cursor_trail = 3; # Fancy cursor movements (especially in nixvim)
