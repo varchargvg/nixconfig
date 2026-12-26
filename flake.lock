@@ -33,22 +33,6 @@
         "type": "github"
       }
     },
-    "betterfox": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1788713351,
-        "narHash": "sha256-mIP/WcXUcGrJsWCJzR4zqPOmt0BbbpTZVaN/MbIwBbw=",
-        "owner": "yokoffing",
-        "repo": "Betterfox",
-        "rev": "067172a4b0dc90e78e5b8b94d9abfe6430c6a7be",
-        "type": "github"
-      },
-      "original": {
-        "owner": "yokoffing",
-        "repo": "Betterfox",
-        "type": "github"
-      }
-    },
     "dotfiles": {
       "flake": false,
       "locked": {
@@ -65,28 +49,6 @@
         "submodules": true,
         "type": "git",
         "url": "https://github.com/end-4/dots-hyprland"
-      }
-    },
-    "firefox-addons": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "dir": "pkgs/firefox-addons",
-        "lastModified": 1794628980,
-        "narHash": "sha256-uz+OubNB+ONcAer3eUNZY28x1mZpL5274IMkMroenlI=",
-        "owner": "rycee",
-        "repo": "nur-expressions",
-        "rev": "8e041d4e4cc0b8d7c775a1a181bc1b06817d395e",
-        "type": "gitlab"
-      },
-      "original": {
-        "dir": "pkgs/firefox-addons",
-        "owner": "rycee",
-        "repo": "nur-expressions",
-        "type": "gitlab"
       }
     },
     "flake-compat": {
@@ -677,8 +639,6 @@
     },
     "root": {
       "inputs": {
-        "betterfox": "betterfox",
-        "firefox-addons": "firefox-addons",
         "helium-flake": "helium-flake",
         "home-manager": "home-manager",
         "hyprland": "hyprland",
@@ -689,8 +649,7 @@
         "nixpkgs-stable": "nixpkgs-stable",
         "nmcli-hotspot": "nmcli-hotspot",
         "spicetify-nix": "spicetify-nix",
-        "thunderbird-catppuccin": "thunderbird-catppuccin",
-        "zen-browser": "zen-browser"
+        "thunderbird-catppuccin": "thunderbird-catppuccin"
       }
     },
     "spicetify-nix": {
@@ -810,29 +769,6 @@
       "original": {
         "owner": "hyprwm",
         "repo": "xdg-desktop-portal-hyprland",
-        "type": "github"
-      }
-    },
-    "zen-browser": {
-      "inputs": {
-        "home-manager": [
-          "home-manager"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794641110,
-        "narHash": "sha256-uoTlmcxa6ewsctJ6/NPgMADN7317QohlUMGBjtQjQmY=",
-        "owner": "0xc000022070",
-        "repo": "zen-browser-flake",
-        "rev": "ad99018e37999e659ae43f9c6ac126161ca147bc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "0xc000022070",
-        "repo": "zen-browser-flake",
         "type": "github"
       }
     }
